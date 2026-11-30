@@ -8,7 +8,7 @@
 <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
 <meta content="#050505" name="theme-color"/>
 <meta content="yes" name="mobile-web-app-capable"/>
-<!-- Security-conscious application edition: one tightly scoped local script powers print/share/contact helpers; no forms, frames, objects, embeds, or external image assets. --><meta content="default-src 'none'; script-src 'sha256-zgllvcUqx07Zg/2kXoCzzGZE3fPiVxr69vyTkM+Jv9M='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/><meta content="no-referrer" name="referrer"/><title>Automation Engineer @ MuchBetter</title>
+<!-- Security-conscious application edition: one tightly scoped local script powers print/share/contact helpers; no forms, frames, objects, embeds, or external image assets. --><meta content="default-src 'none'; script-src 'sha256-6ocsOZRrBXOFUtd5/tcPGS5KLcN947EGHJqabcIITF4='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/><meta content="no-referrer" name="referrer"/><title>Automation Engineer @ MuchBetter</title>
 <style>
     :root {
       color-scheme : light;
@@ -284,6 +284,11 @@
       margin : 0 0 1.25em;
     }
 
+    /* Hide only the application letter outline; retain its original spacing. */
+    article.application-page {
+      border-color: transparent;
+    }
+
     .greeting {
       font-size : inherit;
       line-height : inherit;
@@ -557,7 +562,7 @@
         overflow-y : auto;
         overscroll-behavior-y : none;
         -webkit-overflow-scrolling : touch;
-        touch-action : pan-y;
+        touch-action : auto;
         padding-bottom : 137px;
         background : var(--bg);
       }
@@ -2821,6 +2826,599 @@
         }
       }
     }
+
+    /* Automation examples — reference-style interactive workflow panels.
+       Native radio state switches the visible description without scripts. */
+    .workflow-panel { display: none; }
+    @media screen {
+      .proof-card > .proof-flow { display: none; }
+      .workflow-panel {
+        --workflow-highlight: #ffffff;
+        --workflow-line: #3f3f3f;
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: center;
+        gap: clamp(16px, 3vw, 34px);
+        margin: 18px 0;
+        padding: 24px 18px;
+        border: 1px solid transparent;
+        border-radius: 13px;
+        background-color: #050505;
+        color: #f4f4ef;
+        line-height: 1.4;
+      }
+      .workflow-choice {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .workflow-diagram {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 0;
+      }
+      .workflow-node,
+      .workflow-mini-node {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border: 1px solid var(--workflow-line);
+        border-radius: 9px;
+        background: #050505;
+        color: #f4f4ef;
+        font-weight: 600;
+        line-height: 1.25;
+        cursor: pointer;
+        overflow-wrap: anywhere;
+        transition: border-color 150ms, color 150ms, background-color 150ms;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .workflow-node {
+        width: min(100%, 138px);
+        min-height: 38px;
+        padding: 17px 9px 5px;
+        font-size: 0.76rem;
+      }
+      .workflow-node-icon {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border: 1px solid var(--workflow-line);
+        border-radius: 50%;
+        background: #050505;
+        color: inherit;
+        transition: border-color 150ms, background-color 150ms;
+      }
+      .workflow-node-icon svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .workflow-cluster {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: min(100%, 192px);
+      }
+      .workflow-fanout {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+        width: 100%;
+      }
+      .workflow-branch-lines {
+        display: block;
+        width: 100%;
+        height: 34px;
+        flex: none;
+        color: #3a3a3a;
+        pointer-events: none;
+      }
+      .workflow-branch-lines path {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1;
+        vector-effect: non-scaling-stroke;
+      }
+      .workflow-mini-node {
+        z-index: 1;
+        min-width: 0;
+        margin: 0 4px;
+        min-height: 26px;
+        padding: 4px 4px;
+        font-size: 0.64rem;
+        line-height: 1.15;
+      }
+      .workflow-connector {
+        width: 1px;
+        height: 30px;
+        background: #3a3a3a;
+        flex: none;
+      }
+      .workflow-breakdown {
+        touch-action: auto;
+        -webkit-user-select: none;
+        user-select: none;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 100%;
+        align-items: center;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        background: #050505;
+      }
+      .workflow-breakdown::-webkit-scrollbar { display: none; }
+      /* Explicit deck motion for browsers that skip native smooth scrolling.
+         Keep the swipe scroller itself and its ordinary snap points intact. */
+      .workflow-breakdown.workflow-deck-moving {
+        scroll-snap-type: none;
+        scroll-behavior: auto;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        /* In script-restricted previews, fragment navigation or radio focus may
+           move the scroller instantly. Animate the arriving card independently
+           so a manual selection still has a visible horizontal transition. */
+        .workflow-panel:not(.workflow-js) .workflow-step { overflow: clip; }
+        .workflow-panel:not(.workflow-js) .workflow-step:has(.workflow-slide-anchor:target) > :is(.workflow-step-title,.workflow-step-detail) {
+          animation: workflow-card-arrive-anchor 440ms cubic-bezier(.2,.75,.25,1) backwards;
+        }
+        .workflow-panel:not(.workflow-js) .workflow-step:has(.workflow-native-focus:checked) > :is(.workflow-step-title,.workflow-step-detail) {
+          animation: workflow-card-arrive-radio 440ms cubic-bezier(.2,.75,.25,1) backwards;
+        }
+        @keyframes workflow-card-arrive-anchor {
+          from { transform: translateX(56px); opacity: .35; }
+          to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes workflow-card-arrive-radio {
+          from { transform: translateX(56px); opacity: .35; }
+          to { transform: translateX(0); opacity: 1; }
+        }
+      }
+      /* Centre the detail block in the visible space between the diagram
+         and the panel's right edge, without changing the diagram or slides. */
+      @media (min-width: 621px) {
+        .workflow-breakdown {
+          --workflow-half-gap: clamp(8px, 1.5vw, 17px);
+          --workflow-node-quarter: 34.5px;
+          --workflow-detail-offset: max(0px, calc(var(--workflow-half-gap) - 9.5px), calc(20.454545% + var(--workflow-half-gap) - var(--workflow-node-quarter) - 9.5px));
+          margin-inline: calc(-1 * var(--workflow-detail-offset)) var(--workflow-detail-offset);
+        }
+        .workflow-elm .workflow-breakdown { --workflow-node-quarter: 48px; }
+      }
+      .workflow-step {
+        position: relative;
+        min-width: 0;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+        padding: 12px 6px;
+        overflow-wrap: anywhere;
+      }
+      /* Fragment targets reveal the end of the selected description just above
+         the fixed mobile bar, including in previews without JavaScript. */
+      .workflow-slide-anchor {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 1px;
+        pointer-events: none;
+        scroll-margin-top: 80px;
+      }
+      .workflow-diagram a.workflow-node, .workflow-diagram a.workflow-mini-node {
+        text-decoration: none;
+        color: #f4f4ef;
+      }
+      .workflow-diagram a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+      .workflow-step-title {
+        display: block;
+        font-size: 1.18rem;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        overflow-wrap: anywhere;
+      }
+      .workflow-step-detail {
+        display: block;
+        margin-top: 12px;
+        color: #f4f4ef;
+        font-size: 0.95rem;
+        font-weight: 400;
+        line-height: 1.55;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .workflow-node:hover,
+        .workflow-mini-node:hover { border-color: #777; }
+      }
+      /* Cumulative illumination: each completed stage and its incoming line stay lit. */
+      .workflow-diagram [data-step="1"] { border-color: white; color: white; }
+      .workflow-diagram [data-step="1"] .workflow-node-icon { border-color: white; background: #050505; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="2"] { border-color: white; color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="2"] .workflow-node-icon { border-color: white; background: #050505; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-connector[data-feed-step="2"] { background-color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-branch-lines[data-feed-step="2"] { color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="3"] { border-color: white; color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="3"] .workflow-node-icon { border-color: white; background: #050505; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-connector[data-feed-step="3"] { background-color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-branch-lines[data-feed-step="3"] { color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="4"],[data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="4"],[data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="4"] { border-color: white; color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="4"],[data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="4"],[data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="4"] .workflow-node-icon { border-color: white; background: #050505; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="4"],[data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="4"],[data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-connector[data-feed-step="4"] { background-color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="4"],[data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="4"],[data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-branch-lines[data-feed-step="4"] { color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="5"] { border-color: white; color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="5"] .workflow-node-icon { border-color: white; background: #050505; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-connector[data-feed-step="5"] { background-color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="5"],[data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="5"],[data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-branch-lines[data-feed-step="5"] { color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="6"] { border-color: white; color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="6"] .workflow-node-icon { border-color: white; background: #050505; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-connector[data-feed-step="6"] { background-color: white; }
+      .workflow-panel:is(.workflow-js:has(.workflow-diagram :is([data-step="6"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="6"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-branch-lines[data-feed-step="6"] { color: white; }
+      @supports (animation-timeline: --workflow-info) and (timeline-scope: --workflow-info) {
+        .workflow-panel { timeline-scope: --workflow-info; }
+        .workflow-breakdown { scroll-timeline: --workflow-info inline; }
+        .workflow-diagram :is(.workflow-node,.workflow-mini-node,.workflow-node-icon,.workflow-connector,.workflow-branch-lines) { animation-duration: 1ms; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --workflow-info; }
+        .workflow-panel.workflow-sql .workflow-diagram [data-step="1"] { animation-name: workflow-sql-1-node; }
+        @keyframes workflow-sql-1-node { 0%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-sql .workflow-diagram [data-step="1"] .workflow-node-icon { animation-name: workflow-sql-1-icon; }
+        @keyframes workflow-sql-1-icon { 0%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-sql .workflow-diagram [data-step="2"] { animation-name: workflow-sql-2-node; }
+        @keyframes workflow-sql-2-node { 0%, 9.9990% { border-color: #3f3f3f; color: #f4f4ef; } 10.0000%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-sql .workflow-diagram [data-step="2"] .workflow-node-icon { animation-name: workflow-sql-2-icon; }
+        @keyframes workflow-sql-2-icon { 0%, 9.9990% { border-color: #3f3f3f; background-color: #050505; } 10.0000%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-sql .workflow-diagram .workflow-connector[data-feed-step="2"] { animation-name: workflow-sql-2-connector; }
+        @keyframes workflow-sql-2-connector { 0%, 9.9990% { background-color: #3a3a3a; } 10.0000%, 100% { background-color: white; } }
+        .workflow-panel.workflow-sql .workflow-diagram [data-step="3"] { animation-name: workflow-sql-3-node; }
+        @keyframes workflow-sql-3-node { 0%, 29.9990% { border-color: #3f3f3f; color: #f4f4ef; } 30.0000%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-sql .workflow-diagram [data-step="3"] .workflow-node-icon { animation-name: workflow-sql-3-icon; }
+        @keyframes workflow-sql-3-icon { 0%, 29.9990% { border-color: #3f3f3f; background-color: #050505; } 30.0000%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-sql .workflow-diagram .workflow-connector[data-feed-step="3"] { animation-name: workflow-sql-3-connector; }
+        @keyframes workflow-sql-3-connector { 0%, 29.9990% { background-color: #3a3a3a; } 30.0000%, 100% { background-color: white; } }
+        .workflow-panel.workflow-sql .workflow-diagram [data-step="4"] { animation-name: workflow-sql-4-node; }
+        @keyframes workflow-sql-4-node { 0%, 49.9990% { border-color: #3f3f3f; color: #f4f4ef; } 50.0000%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-sql .workflow-diagram [data-step="4"] .workflow-node-icon { animation-name: workflow-sql-4-icon; }
+        @keyframes workflow-sql-4-icon { 0%, 49.9990% { border-color: #3f3f3f; background-color: #050505; } 50.0000%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-sql .workflow-diagram .workflow-connector[data-feed-step="4"] { animation-name: workflow-sql-4-connector; }
+        @keyframes workflow-sql-4-connector { 0%, 49.9990% { background-color: #3a3a3a; } 50.0000%, 100% { background-color: white; } }
+        .workflow-panel.workflow-sql .workflow-diagram [data-step="5"] { animation-name: workflow-sql-5-node; }
+        @keyframes workflow-sql-5-node { 0%, 69.9990% { border-color: #3f3f3f; color: #f4f4ef; } 70.0000%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-sql .workflow-diagram [data-step="5"] .workflow-node-icon { animation-name: workflow-sql-5-icon; }
+        @keyframes workflow-sql-5-icon { 0%, 69.9990% { border-color: #3f3f3f; background-color: #050505; } 70.0000%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-sql .workflow-diagram .workflow-connector[data-feed-step="5"] { animation-name: workflow-sql-5-connector; }
+        @keyframes workflow-sql-5-connector { 0%, 69.9990% { background-color: #3a3a3a; } 70.0000%, 100% { background-color: white; } }
+        .workflow-panel.workflow-sql .workflow-diagram [data-step="6"] { animation-name: workflow-sql-6-node; }
+        @keyframes workflow-sql-6-node { 0%, 89.9990% { border-color: #3f3f3f; color: #f4f4ef; } 90.0000%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-sql .workflow-diagram [data-step="6"] .workflow-node-icon { animation-name: workflow-sql-6-icon; }
+        @keyframes workflow-sql-6-icon { 0%, 89.9990% { border-color: #3f3f3f; background-color: #050505; } 90.0000%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-sql .workflow-diagram .workflow-connector[data-feed-step="6"] { animation-name: workflow-sql-6-connector; }
+        @keyframes workflow-sql-6-connector { 0%, 89.9990% { background-color: #3a3a3a; } 90.0000%, 100% { background-color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="1"] { animation-name: workflow-elm-1-node; }
+        @keyframes workflow-elm-1-node { 0%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="1"] .workflow-node-icon { animation-name: workflow-elm-1-icon; }
+        @keyframes workflow-elm-1-icon { 0%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-connector[data-feed-step="1"] { animation-name: workflow-elm-1-connector; }
+        @keyframes workflow-elm-1-connector { 0%, 100% { background-color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-branch-lines[data-feed-step="1"] { animation-name: workflow-elm-1-branch; }
+        @keyframes workflow-elm-1-branch { 0%, 100% { color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="2"] { animation-name: workflow-elm-2-node; }
+        @keyframes workflow-elm-2-node { 0%, 7.1419% { border-color: #3f3f3f; color: #f4f4ef; } 7.1429%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="2"] .workflow-node-icon { animation-name: workflow-elm-2-icon; }
+        @keyframes workflow-elm-2-icon { 0%, 7.1419% { border-color: #3f3f3f; background-color: #050505; } 7.1429%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-connector[data-feed-step="2"] { animation-name: workflow-elm-2-connector; }
+        @keyframes workflow-elm-2-connector { 0%, 7.1419% { background-color: #3a3a3a; } 7.1429%, 100% { background-color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-branch-lines[data-feed-step="2"] { animation-name: workflow-elm-2-branch; }
+        @keyframes workflow-elm-2-branch { 0%, 7.1419% { color: #3a3a3a; } 7.1429%, 100% { color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="3"] { animation-name: workflow-elm-3-node; }
+        @keyframes workflow-elm-3-node { 0%, 21.4276% { border-color: #3f3f3f; color: #f4f4ef; } 21.4286%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="3"] .workflow-node-icon { animation-name: workflow-elm-3-icon; }
+        @keyframes workflow-elm-3-icon { 0%, 21.4276% { border-color: #3f3f3f; background-color: #050505; } 21.4286%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-connector[data-feed-step="3"] { animation-name: workflow-elm-3-connector; }
+        @keyframes workflow-elm-3-connector { 0%, 21.4276% { background-color: #3a3a3a; } 21.4286%, 100% { background-color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-branch-lines[data-feed-step="3"] { animation-name: workflow-elm-3-branch; }
+        @keyframes workflow-elm-3-branch { 0%, 21.4276% { color: #3a3a3a; } 21.4286%, 100% { color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="4"] { animation-name: workflow-elm-4-node; }
+        @keyframes workflow-elm-4-node { 0%, 35.7133% { border-color: #3f3f3f; color: #f4f4ef; } 35.7143%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="4"] .workflow-node-icon { animation-name: workflow-elm-4-icon; }
+        @keyframes workflow-elm-4-icon { 0%, 35.7133% { border-color: #3f3f3f; background-color: #050505; } 35.7143%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-connector[data-feed-step="4"] { animation-name: workflow-elm-4-connector; }
+        @keyframes workflow-elm-4-connector { 0%, 35.7133% { background-color: #3a3a3a; } 35.7143%, 100% { background-color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-branch-lines[data-feed-step="4"] { animation-name: workflow-elm-4-branch; }
+        @keyframes workflow-elm-4-branch { 0%, 35.7133% { color: #3a3a3a; } 35.7143%, 100% { color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="5"] { animation-name: workflow-elm-5-node; }
+        @keyframes workflow-elm-5-node { 0%, 49.9990% { border-color: #3f3f3f; color: #f4f4ef; } 50.0000%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="5"] .workflow-node-icon { animation-name: workflow-elm-5-icon; }
+        @keyframes workflow-elm-5-icon { 0%, 49.9990% { border-color: #3f3f3f; background-color: #050505; } 50.0000%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-connector[data-feed-step="5"] { animation-name: workflow-elm-5-connector; }
+        @keyframes workflow-elm-5-connector { 0%, 49.9990% { background-color: #3a3a3a; } 50.0000%, 100% { background-color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-branch-lines[data-feed-step="5"] { animation-name: workflow-elm-5-branch; }
+        @keyframes workflow-elm-5-branch { 0%, 49.9990% { color: #3a3a3a; } 50.0000%, 100% { color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="6"] { animation-name: workflow-elm-6-node; }
+        @keyframes workflow-elm-6-node { 0%, 64.2847% { border-color: #3f3f3f; color: #f4f4ef; } 64.2857%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="6"] .workflow-node-icon { animation-name: workflow-elm-6-icon; }
+        @keyframes workflow-elm-6-icon { 0%, 64.2847% { border-color: #3f3f3f; background-color: #050505; } 64.2857%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-connector[data-feed-step="6"] { animation-name: workflow-elm-6-connector; }
+        @keyframes workflow-elm-6-connector { 0%, 64.2847% { background-color: #3a3a3a; } 64.2857%, 100% { background-color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-branch-lines[data-feed-step="6"] { animation-name: workflow-elm-6-branch; }
+        @keyframes workflow-elm-6-branch { 0%, 64.2847% { color: #3a3a3a; } 64.2857%, 100% { color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="7"] { animation-name: workflow-elm-7-node; }
+        @keyframes workflow-elm-7-node { 0%, 78.5704% { border-color: #3f3f3f; color: #f4f4ef; } 78.5714%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="7"] .workflow-node-icon { animation-name: workflow-elm-7-icon; }
+        @keyframes workflow-elm-7-icon { 0%, 78.5704% { border-color: #3f3f3f; background-color: #050505; } 78.5714%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-connector[data-feed-step="7"] { animation-name: workflow-elm-7-connector; }
+        @keyframes workflow-elm-7-connector { 0%, 78.5704% { background-color: #3a3a3a; } 78.5714%, 100% { background-color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-branch-lines[data-feed-step="7"] { animation-name: workflow-elm-7-branch; }
+        @keyframes workflow-elm-7-branch { 0%, 78.5704% { color: #3a3a3a; } 78.5714%, 100% { color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="8"] { animation-name: workflow-elm-8-node; }
+        @keyframes workflow-elm-8-node { 0%, 92.8561% { border-color: #3f3f3f; color: #f4f4ef; } 92.8571%, 100% { border-color: white; color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram [data-step="8"] .workflow-node-icon { animation-name: workflow-elm-8-icon; }
+        @keyframes workflow-elm-8-icon { 0%, 92.8561% { border-color: #3f3f3f; background-color: #050505; } 92.8571%, 100% { border-color: white; background-color: #050505; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-connector[data-feed-step="8"] { animation-name: workflow-elm-8-connector; }
+        @keyframes workflow-elm-8-connector { 0%, 92.8561% { background-color: #3a3a3a; } 92.8571%, 100% { background-color: white; } }
+        .workflow-panel.workflow-elm .workflow-diagram .workflow-branch-lines[data-feed-step="8"] { animation-name: workflow-elm-8-branch; }
+        @keyframes workflow-elm-8-branch { 0%, 92.8561% { color: #3a3a3a; } 92.8571%, 100% { color: white; } }
+      }
+      @media (max-width: 620px) {
+        .workflow-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 18px 12px; }
+        .workflow-node { min-height: 38px; }
+        .workflow-connector { height: 24px; }
+        .workflow-cluster { width: min(100%, 186px); }
+        .workflow-branch-lines { height: 28px; }
+        .workflow-mini-node { min-height: 26px; font-size: 0.61rem; }
+        .workflow-slide-anchor {
+          top: auto;
+          bottom: 12px;
+          scroll-margin-top: 0;
+        }
+        /* Native fragment navigation is snapped locally to the workflow's
+           readable area, not by changing the page scroller's padding. */
+        .workflow-panel { --workflow-bottom-bar: 137px; }
+        .workflow-reveal-marker {
+          position: absolute;
+          pointer-events: none;
+          left: 0;
+          right: 0;
+          bottom: 30px;
+          height: 1px;
+          scroll-margin-bottom: calc(var(--workflow-bottom-bar) + 8px);
+        }
+        @supports (top: anchor(bottom)) and (anchor-name: --workflow-text-end) {
+          .workflow-panel { anchor-scope: --workflow-end-1, --workflow-end-2, --workflow-end-3, --workflow-end-4, --workflow-end-5, --workflow-end-6; }
+          .workflow-reveal-marker {
+            top: anchor(bottom);
+            bottom: auto;
+          }
+          .workflow-step[data-step="1"] .workflow-step-detail { anchor-name: --workflow-end-1; }
+          .workflow-reveal-marker[data-step="1"] { position-anchor: --workflow-end-1; }
+          .workflow-step[data-step="2"] .workflow-step-detail { anchor-name: --workflow-end-2; }
+          .workflow-reveal-marker[data-step="2"] { position-anchor: --workflow-end-2; }
+          .workflow-step[data-step="3"] .workflow-step-detail { anchor-name: --workflow-end-3; }
+          .workflow-reveal-marker[data-step="3"] { position-anchor: --workflow-end-3; }
+          .workflow-step[data-step="4"] .workflow-step-detail { anchor-name: --workflow-end-4; }
+          .workflow-reveal-marker[data-step="4"] { position-anchor: --workflow-end-4; }
+          .workflow-step[data-step="5"] .workflow-step-detail { anchor-name: --workflow-end-5; }
+          .workflow-reveal-marker[data-step="5"] { position-anchor: --workflow-end-5; }
+          .workflow-step[data-step="6"] .workflow-step-detail { anchor-name: --workflow-end-6; }
+          .workflow-reveal-marker[data-step="6"] { position-anchor: --workflow-end-6; }
+
+        }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-1:target) > .workflow-reveal-marker[data-step="1"] { animation: reveal-sql-1-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-1-again:target) > .workflow-reveal-marker[data-step="1"] { animation: reveal-sql-1-b 320ms steps(1,end); }
+        @keyframes reveal-sql-1-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-sql-1-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-1:target) a[href="#workflow-sql-slide-1"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-1:target) a[href="#workflow-sql-slide-1-again"] { display: flex; }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-2:target) > .workflow-reveal-marker[data-step="2"] { animation: reveal-sql-2-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-2-again:target) > .workflow-reveal-marker[data-step="2"] { animation: reveal-sql-2-b 320ms steps(1,end); }
+        @keyframes reveal-sql-2-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-sql-2-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-2:target) a[href="#workflow-sql-slide-2"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-2:target) a[href="#workflow-sql-slide-2-again"] { display: flex; }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-3:target) > .workflow-reveal-marker[data-step="3"] { animation: reveal-sql-3-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-3-again:target) > .workflow-reveal-marker[data-step="3"] { animation: reveal-sql-3-b 320ms steps(1,end); }
+        @keyframes reveal-sql-3-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-sql-3-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-3:target) a[href="#workflow-sql-slide-3"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-3:target) a[href="#workflow-sql-slide-3-again"] { display: flex; }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-4:target) > .workflow-reveal-marker[data-step="4"] { animation: reveal-sql-4-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-4-again:target) > .workflow-reveal-marker[data-step="4"] { animation: reveal-sql-4-b 320ms steps(1,end); }
+        @keyframes reveal-sql-4-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-sql-4-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-4:target) a[href="#workflow-sql-slide-4"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-4:target) a[href="#workflow-sql-slide-4-again"] { display: flex; }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-5:target) > .workflow-reveal-marker[data-step="5"] { animation: reveal-sql-5-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-5-again:target) > .workflow-reveal-marker[data-step="5"] { animation: reveal-sql-5-b 320ms steps(1,end); }
+        @keyframes reveal-sql-5-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-sql-5-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-5:target) a[href="#workflow-sql-slide-5"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-5:target) a[href="#workflow-sql-slide-5-again"] { display: flex; }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-6:target) > .workflow-reveal-marker[data-step="6"] { animation: reveal-sql-6-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-6-again:target) > .workflow-reveal-marker[data-step="6"] { animation: reveal-sql-6-b 320ms steps(1,end); }
+        @keyframes reveal-sql-6-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-sql-6-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-6:target) a[href="#workflow-sql-slide-6"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-sql-slide-6:target) a[href="#workflow-sql-slide-6-again"] { display: flex; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-1:target) > .workflow-reveal-marker[data-step="1"] { animation: reveal-elm-1-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-1-again:target) > .workflow-reveal-marker[data-step="1"] { animation: reveal-elm-1-b 320ms steps(1,end); }
+        @keyframes reveal-elm-1-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-elm-1-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-1:target) a[href="#workflow-elm-slide-1"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-1:target) a[href="#workflow-elm-slide-1-again"] { display: flex; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-2:target) > .workflow-reveal-marker[data-step="2"] { animation: reveal-elm-2-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-2-again:target) > .workflow-reveal-marker[data-step="2"] { animation: reveal-elm-2-b 320ms steps(1,end); }
+        @keyframes reveal-elm-2-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-elm-2-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-2:target) a[href="#workflow-elm-slide-2"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-2:target) a[href="#workflow-elm-slide-2-again"] { display: flex; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-3:target) > .workflow-reveal-marker[data-step="3"] { animation: reveal-elm-3-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-3-again:target) > .workflow-reveal-marker[data-step="3"] { animation: reveal-elm-3-b 320ms steps(1,end); }
+        @keyframes reveal-elm-3-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-elm-3-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-3:target) a[href="#workflow-elm-slide-3"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-3:target) a[href="#workflow-elm-slide-3-again"] { display: flex; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-4:target) > .workflow-reveal-marker[data-step="4"] { animation: reveal-elm-4-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-4-again:target) > .workflow-reveal-marker[data-step="4"] { animation: reveal-elm-4-b 320ms steps(1,end); }
+        @keyframes reveal-elm-4-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-elm-4-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-4:target) a[href="#workflow-elm-slide-4"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-4:target) a[href="#workflow-elm-slide-4-again"] { display: flex; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-5:target) > .workflow-reveal-marker[data-step="5"] { animation: reveal-elm-5-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-5-again:target) > .workflow-reveal-marker[data-step="5"] { animation: reveal-elm-5-b 320ms steps(1,end); }
+        @keyframes reveal-elm-5-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-elm-5-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-5:target) a[href="#workflow-elm-slide-5"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-5:target) a[href="#workflow-elm-slide-5-again"] { display: flex; }
+      }
+      .workflow-diagram a.workflow-repeat-link { display: none; }
+      .workflow-reveal-marker { display: none; }
+      @media (max-width: 620px) {
+        .workflow-reveal-marker { display: block; }
+      }
+      @media (max-width: 620px) and (orientation: landscape) and (max-height: 600px) {
+        .workflow-panel { --workflow-bottom-bar: 67px; }
+      }
+
+      /* An already-readable description only needs horizontal selection.
+         Native radio focus supplies this without moving the outer page. */
+      .workflow-node-hitbox { position: relative; width: min(100%, 138px); display: grid; }
+      .workflow-node-hitbox > .workflow-node { width: 100%; }
+      .workflow-mini-hitbox { position: relative; min-width: 0; margin: 0 4px; display: grid; }
+      .workflow-mini-hitbox > .workflow-mini-node { margin: 0; }
+      .workflow-visible-select { display: none; }
+      .workflow-native-focus { position: absolute; bottom: 12px; left: 50%; width: 1px; height: 1px; opacity: 0; margin: 0; padding: 0; border: 0; pointer-events: none; }
+      @media (max-width: 620px) {
+        @supports (top: anchor(bottom)) and (animation-timeline: --workflow-view-1) and (timeline-scope: --workflow-view-1) {
+          .workflow-panel { timeline-scope: --workflow-info, --workflow-view-1, --workflow-view-2, --workflow-view-3, --workflow-view-4, --workflow-view-5, --workflow-view-6; }
+          .workflow-reveal-marker { view-timeline-axis: block; view-timeline-inset: 0px calc(var(--workflow-bottom-bar) + 8px); }
+          .workflow-panel:not(.workflow-js) .workflow-visible-select { display: block; position: absolute; inset: 0; z-index: 3; cursor: pointer; visibility: hidden; animation: workflow-visibility-select 1ms steps(1,end) both; }
+          @keyframes workflow-visibility-select { 0% { visibility: hidden; } 0.1%, 99.9% { visibility: visible; } 100% { visibility: hidden; } }
+          .workflow-reveal-marker[data-step="1"] { view-timeline-name: --workflow-view-1; }
+          .workflow-visible-select[data-visible-step="1"] { animation-timeline: --workflow-view-1 !important; }
+          .workflow-reveal-marker[data-step="2"] { view-timeline-name: --workflow-view-2; }
+          .workflow-visible-select[data-visible-step="2"] { animation-timeline: --workflow-view-2 !important; }
+          .workflow-reveal-marker[data-step="3"] { view-timeline-name: --workflow-view-3; }
+          .workflow-visible-select[data-visible-step="3"] { animation-timeline: --workflow-view-3 !important; }
+          .workflow-reveal-marker[data-step="4"] { view-timeline-name: --workflow-view-4; }
+          .workflow-visible-select[data-visible-step="4"] { animation-timeline: --workflow-view-4 !important; }
+          .workflow-reveal-marker[data-step="5"] { view-timeline-name: --workflow-view-5; }
+          .workflow-visible-select[data-visible-step="5"] { animation-timeline: --workflow-view-5 !important; }
+          .workflow-reveal-marker[data-step="6"] { view-timeline-name: --workflow-view-6; }
+          .workflow-visible-select[data-visible-step="6"] { animation-timeline: --workflow-view-6 !important; }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .workflow-node, .workflow-node-icon, .workflow-step { transition: none; }
+      }
+    }
+
+    @media screen {
+      .workflow-elm .elm-fork {
+        width: min(100%, 284px);
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 32px 39.2px 30px 39.2px 32px;
+        justify-items: center;
+      }
+      .workflow-elm .elm-fork .elm-fork-line { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .workflow-elm .elm-fork .workflow-node-hitbox { width: min(calc(100% - 2px), 138px); z-index: 1; }
+      .workflow-elm .elm-fork .workflow-node { height: 39.2px; padding-inline: 4px; }
+      .workflow-elm .elm-fork-store { grid-area: 2 / 1 / 5 / 2; align-self: center; }
+      .workflow-elm .elm-fork-email { grid-area: 2 / 2; }
+      .workflow-elm .elm-fork-form { grid-area: 4 / 2; }
+      @media (min-width: 621px) {
+        .workflow-panel.workflow-elm { grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr); }
+        .workflow-elm .workflow-breakdown { --workflow-node-quarter: 71px; margin-inline: 0; }
+      }
+      @media (max-width: 620px) {
+        .workflow-elm .workflow-diagram { width: calc(100% + 24px); justify-self: center; }
+      }
+      @media (max-width: 385px) {
+        .workflow-elm .elm-fork .workflow-node { font-size: 0.70rem; padding-inline: 2px; }
+      }
+
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="2"] { border-color: white; color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="2"] .workflow-node-icon { border-color: white; background-color: #050505; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-connector[data-feed-step="2"] { background-color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-branch-lines[data-feed-step="2"] { color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="3"] { border-color: white; color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="3"] .workflow-node-icon { border-color: white; background-color: #050505; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-connector[data-feed-step="3"] { background-color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-branch-lines[data-feed-step="3"] { color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="4"] { border-color: white; color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="4"] .workflow-node-icon { border-color: white; background-color: #050505; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-connector[data-feed-step="4"] { background-color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-branch-lines[data-feed-step="4"] { color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="5"] { border-color: white; color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="5"] .workflow-node-icon { border-color: white; background-color: #050505; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-connector[data-feed-step="5"] { background-color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-branch-lines[data-feed-step="5"] { color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="6"] { border-color: white; color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="6"] .workflow-node-icon { border-color: white; background-color: #050505; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-connector[data-feed-step="6"] { background-color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="6"],[data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="6"],[data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-branch-lines[data-feed-step="6"] { color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="7"] { border-color: white; color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="7"] .workflow-node-icon { border-color: white; background-color: #050505; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-connector[data-feed-step="7"] { background-color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="7"],[data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="7"],[data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-branch-lines[data-feed-step="7"] { color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="8"] { border-color: white; color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram [data-step="8"] .workflow-node-icon { border-color: white; background-color: #050505; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-connector[data-feed-step="8"] { background-color: white; }
+      .workflow-panel.workflow-elm:is(.workflow-js:has(.workflow-diagram :is([data-step="8"]).is-current), :not(.workflow-js):has(.workflow-step:is([data-step="8"]) .workflow-slide-anchor:target)) .workflow-diagram .workflow-branch-lines[data-feed-step="8"] { color: white; }
+      @media (max-width: 620px) {
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-6:target) > .workflow-reveal-marker[data-step="6"] { animation: reveal-elm-6-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-6-again:target) > .workflow-reveal-marker[data-step="6"] { animation: reveal-elm-6-b 320ms steps(1,end); }
+        @keyframes reveal-elm-6-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-elm-6-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-6:target) a[href="#workflow-elm-slide-6"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-6:target) a[href="#workflow-elm-slide-6-again"] { display: flex; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-7:target) > .workflow-reveal-marker[data-step="7"] { animation: reveal-elm-7-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-7-again:target) > .workflow-reveal-marker[data-step="7"] { animation: reveal-elm-7-b 320ms steps(1,end); }
+        @keyframes reveal-elm-7-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-elm-7-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-7:target) a[href="#workflow-elm-slide-7"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-7:target) a[href="#workflow-elm-slide-7-again"] { display: flex; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-8:target) > .workflow-reveal-marker[data-step="8"] { animation: reveal-elm-8-a 320ms steps(1,end); }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-8-again:target) > .workflow-reveal-marker[data-step="8"] { animation: reveal-elm-8-b 320ms steps(1,end); }
+        @keyframes reveal-elm-8-a { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        @keyframes reveal-elm-8-b { 0%, 95% { scroll-snap-align: end; scroll-snap-stop: always; } 100% { scroll-snap-align: none; scroll-snap-stop: normal; } }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-8:target) a[href="#workflow-elm-slide-8"] { display: none; }
+        .workflow-panel:not(.workflow-js):has(#workflow-elm-slide-8:target) a[href="#workflow-elm-slide-8-again"] { display: flex; }
+        @supports (top: anchor(bottom)) and (anchor-name: --workflow-text-end) {
+          .workflow-elm { anchor-scope: --workflow-end-1, --workflow-end-2, --workflow-end-3, --workflow-end-4, --workflow-end-5, --workflow-end-6, --workflow-end-7, --workflow-end-8; }
+          .workflow-elm .workflow-step[data-step="7"] .workflow-step-detail { anchor-name: --workflow-end-7; }
+          .workflow-elm .workflow-reveal-marker[data-step="7"] { position-anchor: --workflow-end-7; }
+          .workflow-elm .workflow-step[data-step="8"] .workflow-step-detail { anchor-name: --workflow-end-8; }
+          .workflow-elm .workflow-reveal-marker[data-step="8"] { position-anchor: --workflow-end-8; }
+        }
+        @supports (top: anchor(bottom)) and (animation-timeline: --workflow-view-1) and (timeline-scope: --workflow-view-1) {
+          .workflow-elm { timeline-scope: --workflow-info, --workflow-view-1, --workflow-view-2, --workflow-view-3, --workflow-view-4, --workflow-view-5, --workflow-view-6, --workflow-view-7, --workflow-view-8; }
+          .workflow-elm .workflow-reveal-marker[data-step="7"] { view-timeline-name: --workflow-view-7; }
+          .workflow-elm .workflow-visible-select[data-visible-step="7"] { animation-timeline: --workflow-view-7 !important; }
+          .workflow-elm .workflow-reveal-marker[data-step="8"] { view-timeline-name: --workflow-view-8; }
+          .workflow-elm .workflow-visible-select[data-visible-step="8"] { animation-timeline: --workflow-view-8 !important; }
+        }
+      }
+    }
 </style>
 </head>
 <body>
@@ -2835,7 +3433,7 @@
 <path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"></path>
 </svg>
 </button>
-<a class="reply-button" href="mailto:osh@deepline.support?subject=RE%3A%20Automation%20Engineer%20%40%20MuchBetter&amp;body=%0A%0A%0A-----%20Original%20Message%20-----%0ASubject%3A%20Automation%20Engineer%20%40%20MuchBetter%0A%0AHi%20MuchBetter%20team%0A%0AMy%20path%20into%20IT%20has%20been%20entirely%20self-built.%20With%20no%20prior%20IT%20training%20or%20technical%20background%2C%20I%20taught%20myself%20from%20the%20ground%20up%2C%20adapting%20quickly%2C%20tackling%20complex%20operational%20challenges%20and%20developing%20practical%20solutions%20that%20improve%20how%20teams%20work.%20Coming%20from%20a%20creative%20background%20has%20shaped%20how%20I%20approach%20technical%20work%2C%20bringing%20a%20fresh%20perspective%20to%20problem-solving%20and%20a%20natural%20drive%20to%20find%20better%20ways%20of%20doing%20things.%20I%20seek%20first%20to%20deeply%20understand%20the%20problem%2C%20the%20people%20affected%2C%20and%20the%20process%20behind%20it%20before%20deciding%20what%20to%20build.%0A%0AFor%20six%20years%2C%20I%20supported%20business-critical%20systems%20in%20a%2024%2F7%20fintech%20IT%20Command%20Centre%2C%20working%2012-hour%2C%20four-on%2Ffour-off%20day%2Fnight%20shifts.%20The%20role%20involved%20technical%20troubleshooting%2C%20monitoring%20server%20and%20network%20alerts%2C%20prioritising%20incidents%20to%20SLAs%2C%20coordinating%20escalations%20and%20supporting%20live%20operations.%0A%0AMuch%20of%20my%20work%20brought%20me%20into%20close%20contact%20with%20specialist%20teams%20across%20Application%20Support%2C%20Infrastructure%2C%20Networks%2C%20Data%20Warehouse%2C%20Middleware%20and%20Development.%20Beyond%20coordinating%20their%20involvement%20in%20incidents%2C%20I%20took%20on%20responsibilities%20previously%20handled%20by%20these%20departments%2C%20learning%20their%20processes%2C%20taking%20ownership%20of%20recurring%20tasks%20and%20finding%20ways%20to%20make%20them%20more%20efficient.%0A%0AThe%20following%20are%20two%20examples%20of%20end-to-end%20%27human-in-the-loop%27%20workflow%20solutions%20I%20architected%2C%20both%20recognised%20internally%20and%20nominated%20for%20awards%20%3A%0A%0ADynamic%20SQL%20Commands%0A%0AProblem%20%3A%20Loan%20and%20arrears%20adjustments%20were%20being%20calculated%20manually%20and%20applied%20through%20IBM%20iSeries.%20The%20process%20was%20slow%20and%20errors%20were%20common%2C%20with%20significant%20stakeholder%20impact.%0A%0ASolution%20%3A%20A%20request%20flow%20that%20lets%20the%20Transactions%20team%20submit%20an%20adjustment%20via%20a%20form%2C%20then%20automatically%20calculates%20and%20generates%20the%20appropriate%20SQL%20commands%20for%20secure%20execution%20by%20IT%20through%20IBM%20SQL.%0A%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20pro-code%20SQL%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%20%E2%86%92%20IBM%20i%20ACS%20SQL%0A%0AOutcome%20%3A%20Manual%20calculations%20and%20checks%20were%20removed.%20Work%20that%20took%202%E2%80%933%20days%20across%20several%20departments%20now%20takes%202%E2%80%933%20minutes%2C%20with%20accountability%20correctly%20redistributed%2C%20live-environment%20security%20protocols%20maintained%2C%20and%20error%20risk%20significantly%20reduced.%0A%0AEmployee%20Lifecycle%20Management%20%28ELM%29%0A%0AProblem%20%3A%20A%20slow%2C%20manual%20onboarding%20process%20was%20causing%20delays%20and%20errors%20across%20the%20organisation.%0A%0ASolution%20%3A%20A%20workflow%20that%20captures%20HR%20input%2C%20generates%20a%20unique%20reference%2C%20routes%20the%20next%20stage%20to%20Recruitment%2C%20combines%20the%20data%2C%20and%20sends%20tailored%20notifications%20to%20IT%2C%20Desktop%20Services%20and%20Facilities.%0A%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20SharePoint%2FExcel%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%0A%0AOutcome%20%3A%20A%20clearer%2C%20faster%2C%20more%20secure%20and%20more%20reliable%20process%2C%20with%20each%20team%20receiving%20only%20the%20information%20it%20needs.%0A%0AThese%20are%20just%20two%20examples%20of%20improvements%20I%20delivered%20alongside%20my%20core%20support%20duties.%20Other%20work%20includes%20numerous%20batch-scripted%20utilities%2C%20low-code%2Fpro-code%20automations%20and%20web-based%20tools.%0A%0ANo%20one%20asked%20me%20to%20build%20these%20systems.%20I%20acted%20because%20improving%20efficiency%20has%20become%20a%20natural%20extension%20of%20my%20approach%20to%20any%20job.%20My%20approach%20is%20simple%3A%20set%20the%20standard%2C%20take%20ownership%2C%20build%20trust%2C%20make%20clear%20decisions%2C%20and%20follow%20through.%20Problems%20are%20met%20with%20solutions%2C%20never%20blame.%0A%0AI%20work%20to%20cultivate%20an%20environment%20where%20people%20are%20inspired%20to%20contribute%20to%20innovation%20and%20support%20each%20other%20to%20grow.%20I%20pay%20close%20attention%20to%20people%E2%80%99s%20communication%20styles%2C%20strengths%2C%20motivations%2C%20where%20responsibilities%20overlap%2C%20and%20concerns.%20I%20adapt%20how%20I%20communicate%20so%20each%20person%20is%20understood%20and%20ultimately%20understands%20the%20solutions%20I%20implement.%20This%20step%20is%20essential%20in%20building%20trust%2C%20encouraging%20quick%2C%20seamless%20adoption%2C%20and%20ensuring%20people%20feel%20included%20in%20changes%20that%20affect%20their%20day-to-day%20work.%20Knowledge%20is%20always%20shared%20and%20innovation%20encouraged%20through%20conversation.%0A%0AI%20produce%20both%20detailed%20technical%20documentation%2Freal-time%20problem%20analysis%20for%20support%20and%20operational%20teams%2C%20as%20well%20as%20simple%20user-focused%20non-technical%20guides%2Fvideos%20that%20help%20colleagues%20confidently%20adopt%20new%20systems%20and%20processes%20with%20reduced%20friction%20where%20necessary.%0A%0AThis%20is%20why%20the%20Automation%20Engineer%20position%20at%20MuchBetter%20appeals%20to%20me%3B%20it%E2%80%99s%20a%20fitting%20opportunity%20to%20do%20what%20I%20naturally%20do%20best.%0A%0AI%E2%80%99d%20appreciate%20it%20if%20you%20could%20include%20the%20word%20%E2%80%9COdyssey%E2%80%9D%20in%20your%20reply%20to%20let%20me%20know%20a%20human%20has%20personally%20reviewed%20and%20considered%20this%20application.%0A%0AThank%20you%20for%20your%20time.%0A%0AOsh"><span>Reply</span></a>
+<a class="reply-button" href="mailto:osh@deepline.support?subject=RE%3A%20Automation%20Engineer%20%40%20MuchBetter&amp;body=%0D%0A%0D%0A%0D%0A-----%20Original%20Message%20-----%0D%0ASubject%3A%20Automation%20Engineer%20%40%20MuchBetter%0D%0A%0D%0AHi%20MuchBetter%20team%0D%0A%0D%0AMy%20path%20into%20IT%20has%20been%20entirely%20self-built.%20With%20no%20prior%20IT%20training%20or%20technical%20background%2C%20I%20taught%20myself%20from%20the%20ground%20up%2C%20adapting%20quickly%2C%20tackling%20complex%20operational%20challenges%20and%20developing%20practical%20solutions%20that%20improve%20how%20teams%20work.%20Coming%20from%20a%20creative%20background%20has%20shaped%20how%20I%20approach%20technical%20work%2C%20bringing%20a%20fresh%20perspective%20to%20problem-solving%20and%20a%20natural%20drive%20to%20find%20better%20ways%20of%20doing%20things.%20I%20seek%20first%20to%20deeply%20understand%20the%20problem%2C%20the%20people%20affected%2C%20and%20the%20process%20behind%20it%20before%20deciding%20what%20to%20build.%0D%0A%0D%0AFor%20six%20years%2C%20I%20supported%20business-critical%20systems%20in%20a%2024%2F7%20fintech%20IT%20Command%20Centre%2C%20working%2012-hour%2C%20four-on%2Ffour-off%20day%2Fnight%20shifts.%20The%20role%20involved%20technical%20troubleshooting%2C%20monitoring%20server%20and%20network%20alerts%2C%20prioritising%20incidents%20to%20SLAs%2C%20coordinating%20escalations%20and%20supporting%20live%20operations.%0D%0A%0D%0AMuch%20of%20my%20work%20brought%20me%20into%20close%20contact%20with%20specialist%20teams%20across%20Application%20Support%2C%20Infrastructure%2C%20Networks%2C%20Security%2C%20Data%20Warehouse%2C%20Middleware%2C%20Change%20Management%20and%20Development.%20Beyond%20coordinating%20their%20involvement%20in%20incidents%2C%20I%20took%20on%20responsibilities%20previously%20handled%20by%20these%20departments%2C%20learning%20their%20processes%2C%20taking%20ownership%20of%20recurring%20tasks%20and%20finding%20ways%20to%20make%20them%20more%20efficient.%0D%0A%0D%0AThe%20following%20are%20two%20examples%20of%20enterprise%20end-to-end%20%27human-in-the-loop%27%20workflow%20solutions%20I%20architected%2C%20both%20recognised%20internally%20and%20nominated%20for%20awards%20%3A%0D%0A%0D%0ADynamic%20SQL%20Commands%0D%0A%0D%0AProblem%20%3A%20Loan%20and%20arrears%20adjustments%20were%20being%20calculated%20manually%20and%20applied%20through%20IBM%20iSeries.%20The%20process%20was%20slow%20and%20errors%20were%20common%2C%20with%20significant%20stakeholder%20impact.%0D%0A%0D%0ASolution%20%3A%20A%20request%20flow%20that%20lets%20the%20Transactions%20team%20submit%20an%20adjustment%20via%20a%20form%2C%20then%20automatically%20calculates%20and%20generates%20the%20appropriate%20SQL%20commands%20for%20secure%20execution%20by%20IT%20through%20IBM%20SQL.%0D%0A%0D%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20pro-code%20SQL%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%20%E2%86%92%20IBM%20i%20ACS%20SQL%0D%0A%0D%0AOutcome%20%3A%20Manual%20calculations%20and%20checks%20were%20removed.%20Work%20that%20took%202%E2%80%933%20days%20across%20several%20departments%20now%20takes%202%E2%80%933%20minutes%2C%20with%20accountability%20correctly%20redistributed%2C%20live-environment%20security%20protocols%20maintained%2C%20and%20error%20risk%20significantly%20reduced.%0D%0A%0D%0AEmployee%20Lifecycle%20Management%20%28ELM%29%0D%0A%0D%0AProblem%20%3A%20A%20slow%2C%20manual%20onboarding%20process%20was%20causing%20delays%20and%20errors%20across%20the%20organisation.%0D%0A%0D%0ASolution%20%3A%20A%20workflow%20that%20captures%20HR%20input%2C%20generates%20a%20unique%20reference%2C%20routes%20the%20next%20stage%20to%20Recruitment%2C%20combines%20the%20data%2C%20and%20sends%20tailored%20notifications%20to%20IT%2C%20Desktop%20Services%20and%20Facilities.%0D%0A%0D%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20SharePoint%2FExcel%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%0D%0A%0D%0AOutcome%20%3A%20A%20clearer%2C%20faster%2C%20more%20secure%20and%20more%20reliable%20process%2C%20with%20each%20team%20receiving%20only%20the%20information%20it%20needs.%0D%0A%0D%0AFor%20more%20in-depth%20technical%20diagrams%2C%20please%20visit%20%3A%20https%3A%2F%2Fdeepline.support%2Fosh%2Fcv%2Fmuchbetter%0D%0A%0D%0AThese%20are%20just%20two%20examples%20of%20improvements%20I%20delivered%20alongside%20my%20core%20support%20duties.%20Other%20work%20includes%20numerous%20batch-scripted%20utilities%2C%20low-code%2Fpro-code%20automations%20and%20web-based%20tools.%0D%0A%0D%0ANo%20one%20asked%20me%20to%20build%20these%20systems.%20I%20acted%20because%20improving%20efficiency%20has%20become%20a%20natural%20extension%20of%20my%20approach%20to%20any%20job.%20My%20approach%20is%20simple%3A%20set%20the%20standard%2C%20take%20ownership%2C%20build%20trust%2C%20make%20clear%20decisions%2C%20and%20follow%20through.%20Problems%20are%20met%20with%20solutions%2C%20never%20blame.%0D%0A%0D%0AI%20work%20to%20cultivate%20an%20environment%20where%20people%20are%20inspired%20to%20contribute%20to%20innovation%20and%20support%20each%20other%20to%20grow.%20I%20pay%20close%20attention%20to%20people%E2%80%99s%20communication%20styles%2C%20strengths%2C%20motivations%2C%20where%20responsibilities%20overlap%2C%20and%20concerns.%20I%20adapt%20how%20I%20communicate%20so%20each%20person%20is%20understood%20and%20ultimately%20understands%20the%20solutions%20I%20implement.%20This%20step%20is%20essential%20in%20building%20trust%2C%20encouraging%20quick%2C%20seamless%20adoption%2C%20and%20ensuring%20people%20feel%20included%20in%20changes%20that%20affect%20their%20day-to-day%20work.%20Knowledge%20is%20always%20shared%20and%20innovation%20encouraged%20through%20conversation.%0D%0A%0D%0AI%20produce%20both%20detailed%20technical%20documentation%2Freal-time%20problem%20analysis%20for%20support%20and%20operational%20teams%2C%20as%20well%20as%20simple%20user-focused%20non-technical%20guides%2Fvideos%20that%20help%20colleagues%20confidently%20adopt%20new%20systems%20and%20processes%20with%20reduced%20friction%20where%20necessary.%0D%0A%0D%0AThis%20is%20why%20the%20Automation%20Engineer%20position%20at%20MuchBetter%20appeals%20to%20me%3B%20it%E2%80%99s%20a%20fitting%20opportunity%20to%20do%20what%20I%20naturally%20do%20best.%0D%0A%0D%0AThank%20you%20for%20your%20time.%0D%0A%0D%0AOsh"><span>Reply</span></a>
 </div>
 </header>
 <div aria-live="polite" class="contact-toast" id="contact-toast" role="status"></div>
@@ -2846,8 +3444,8 @@
 <p class="greeting">Hi MuchBetter team</p>
 <p>My path into IT has been entirely self-built. With no prior IT training or technical background, I taught myself from the ground up, adapting quickly, tackling complex operational challenges and developing practical solutions that improve how teams work. Coming from a creative background has shaped how I approach technical work, bringing a fresh perspective to problem-solving and a natural drive to find better ways of doing things. I seek first to deeply understand the problem, the people affected, and the process behind it before deciding what to build.</p>
 <p>For six years, I supported business-critical systems in a 24/7 fintech IT Command Centre, working 12-hour, four-on/four-off day/night shifts. The role involved technical troubleshooting, monitoring server and network alerts, prioritising incidents to SLAs, coordinating escalations and supporting live operations.</p>
-<p>Much of my work brought me into close contact with specialist teams across Application Support, Infrastructure, Networks, Data Warehouse, Middleware and Development. Beyond coordinating their involvement in incidents, I took on responsibilities previously handled by these departments, learning their processes, taking ownership of recurring tasks and finding ways to make them more efficient.</p>
-<p>The following are two examples of end-to-end 'human-in-the-loop' workflow solutions I architected, both recognised internally and nominated for awards :</p>
+<p>Much of my work brought me into close contact with specialist teams across Application Support, Infrastructure, Networks, Security, Data Warehouse, Middleware, Change Management and Development. Beyond coordinating their involvement in incidents, I took on responsibilities previously handled by these departments, learning their processes, taking ownership of recurring tasks and finding ways to make them more efficient.</p>
+<p>The following are two examples of enterprise end-to-end 'human-in-the-loop' workflow solutions I architected, both recognised internally and nominated for awards :</p>
 <div aria-label="Two end-to-end solution examples" class="proof-grid">
 <section class="proof-card">
 <div class="proof-card-top">
@@ -2858,6 +3456,35 @@
 <div aria-label="Dynamic SQL technology flow" class="proof-flow">
 <span>Microsoft Forms</span><b aria-hidden="true">→</b><span>Power Automate</span><b aria-hidden="true">→</b><span>pro-code SQL</span><b aria-hidden="true">→</b><span>Outlook/Email</span><b aria-hidden="true">→</b><span>ManageEngine ServiceDesk Plus</span><b aria-hidden="true">→</b><span>IBM i ACS SQL</span>
 </div>
+<div class="workflow-panel workflow-sql" role="group" aria-label="Dynamic SQL technology flow interactive breakdown">
+<div class="workflow-diagram">
+<div class="workflow-node-hitbox"><a class="workflow-node" href="#workflow-sql-slide-1" data-step="1"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>Microsoft Forms</a><a class="workflow-node workflow-repeat-link" href="#workflow-sql-slide-1-again" data-step="1"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>Microsoft Forms</a><label class="workflow-visible-select" for="workflow-sql-focus-1" data-visible-step="1" aria-hidden="true"></label></div>
+<div class="workflow-connector" data-feed-step="2" aria-hidden="true"></div>
+<div class="workflow-node-hitbox"><a class="workflow-node" href="#workflow-sql-slide-2" data-step="2"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h7l5 6-5 6H4l5-6zM13 6h3l5 6-5 6h-3"/></svg></span>Power Automate</a><a class="workflow-node workflow-repeat-link" href="#workflow-sql-slide-2-again" data-step="2"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h7l5 6-5 6H4l5-6zM13 6h3l5 6-5 6h-3"/></svg></span>Power Automate</a><label class="workflow-visible-select" for="workflow-sql-focus-2" data-visible-step="2" aria-hidden="true"></label></div>
+<div class="workflow-connector" data-feed-step="3" aria-hidden="true"></div>
+<div class="workflow-node-hitbox"><a class="workflow-node" href="#workflow-sql-slide-3" data-step="3"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></svg></span>pro-code SQL</a><a class="workflow-node workflow-repeat-link" href="#workflow-sql-slide-3-again" data-step="3"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></svg></span>pro-code SQL</a><label class="workflow-visible-select" for="workflow-sql-focus-3" data-visible-step="3" aria-hidden="true"></label></div>
+<div class="workflow-connector" data-feed-step="4" aria-hidden="true"></div>
+<div class="workflow-node-hitbox"><a class="workflow-node" href="#workflow-sql-slide-4" data-step="4"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Outlook/Email</a><a class="workflow-node workflow-repeat-link" href="#workflow-sql-slide-4-again" data-step="4"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Outlook/Email</a><label class="workflow-visible-select" for="workflow-sql-focus-4" data-visible-step="4" aria-hidden="true"></label></div>
+<div class="workflow-connector" data-feed-step="5" aria-hidden="true"></div>
+<div class="workflow-node-hitbox"><a class="workflow-node" href="#workflow-sql-slide-5" data-step="5"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-5-11 3 3 5-5"/></svg></span>ServiceDesk+</a><a class="workflow-node workflow-repeat-link" href="#workflow-sql-slide-5-again" data-step="5"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-5-11 3 3 5-5"/></svg></span>ServiceDesk+</a><label class="workflow-visible-select" for="workflow-sql-focus-5" data-visible-step="5" aria-hidden="true"></label></div>
+<div class="workflow-connector" data-feed-step="6" aria-hidden="true"></div>
+<div class="workflow-node-hitbox"><a class="workflow-node" href="#workflow-sql-slide-6" data-step="6"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>IBM i ACS SQL</a><a class="workflow-node workflow-repeat-link" href="#workflow-sql-slide-6-again" data-step="6"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>IBM i ACS SQL</a><label class="workflow-visible-select" for="workflow-sql-focus-6" data-visible-step="6" aria-hidden="true"></label></div>
+</div>
+<div class="workflow-breakdown" role="region" aria-label="Workflow details — swipe to navigate" tabindex="0">
+<div class="workflow-step" data-step="1"><span class="workflow-step-title">Microsoft Forms</span><span class="workflow-step-detail" id="workflow-sql-detail-1">Enforces Entra ID (Azure AD) tenant authentication and granular role-based access control (RBAC) restricted exclusively to the Transactions team. Captures structured loan and arrears adjustment requests using enforced input validation, required field constraints, and branching logic to ensure data integrity at ingestion.</span><span class="workflow-slide-anchor" id="workflow-sql-slide-1" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-sql-slide-1-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-sql-focus-1" name="workflow-sql-focus" tabindex="-1" aria-label="Show workflow step 1"></div>
+<div class="workflow-step" data-step="2"><span class="workflow-step-title">Power Automate Cloud Flow</span><span class="workflow-step-detail" id="workflow-sql-detail-2">Orchestrates the event-driven pipeline via webhook triggers, parsing the JSON payload from Forms, performing conditional validation checks, and executing deterministic arithmetic expressions to replace manual spreadsheet calculations.</span><span class="workflow-slide-anchor" id="workflow-sql-slide-2" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-sql-slide-2-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-sql-focus-2" name="workflow-sql-focus" tabindex="-1" aria-label="Show workflow step 2"></div>
+<div class="workflow-step" data-step="3"><span class="workflow-step-title">pro-code SQL</span><span class="workflow-step-detail" id="workflow-sql-detail-3">Dynamically constructs single-use SQL <code>UPDATE</code>/<code>INSERT</code> statements tailored to the IBM DB2 relational schema, combining rollback safeguards and strict <code>WHERE</code> preconditions (account number and current state) to prevent replay or cross-account execution.</span><span class="workflow-slide-anchor" id="workflow-sql-slide-3" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-sql-slide-3-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-sql-focus-3" name="workflow-sql-focus" tabindex="-1" aria-label="Show workflow step 3"></div>
+<div class="workflow-step" data-step="4"><span class="workflow-step-title">Outlook/Email</span><span class="workflow-step-detail" id="workflow-sql-detail-4">Dispatches structured, automated HTML notifications containing the parsed request summary, calculated deltas, and execution payload to maintain an auditable communication trail.</span><span class="workflow-slide-anchor" id="workflow-sql-slide-4" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-sql-slide-4-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-sql-focus-4" name="workflow-sql-focus" tabindex="-1" aria-label="Show workflow step 4"></div>
+<div class="workflow-step" data-step="5"><span class="workflow-step-title">ManageEngine ServiceDesk Plus</span><span class="workflow-step-detail" id="workflow-sql-detail-5">Ingests the payload via automated mail-to-ticket parsing rules, categorising the request, assigning SLA priorities, and routing it into the IT operations queue with an immutable audit log.</span><span class="workflow-slide-anchor" id="workflow-sql-slide-5" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-sql-slide-5-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-sql-focus-5" name="workflow-sql-focus" tabindex="-1" aria-label="Show workflow step 5"></div>
+<div class="workflow-step" data-step="6"><span class="workflow-step-title">IBM i ACS SQL</span><span class="workflow-step-detail" id="workflow-sql-detail-6">Enforces a human-in-the-loop security boundary where IT engineers review the generated SQL script before executing it inside the live IBM i (AS/400) production environment via IBM i Access Client Solutions, preserving strict access controls and change-management governance.</span><span class="workflow-slide-anchor" id="workflow-sql-slide-6" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-sql-slide-6-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-sql-focus-6" name="workflow-sql-focus" tabindex="-1" aria-label="Show workflow step 6"></div>
+</div>
+<span class="workflow-reveal-marker" data-step="1" aria-hidden="true"></span>
+<span class="workflow-reveal-marker" data-step="2" aria-hidden="true"></span>
+<span class="workflow-reveal-marker" data-step="3" aria-hidden="true"></span>
+<span class="workflow-reveal-marker" data-step="4" aria-hidden="true"></span>
+<span class="workflow-reveal-marker" data-step="5" aria-hidden="true"></span>
+<span class="workflow-reveal-marker" data-step="6" aria-hidden="true"></span>
+</div>
 <p class="proof-result"><strong>Outcome :</strong> Manual calculations and checks were removed. Work that took 2–3 days across several departments now takes 2–3 minutes, with accountability correctly redistributed, live-environment security protocols maintained, and error risk significantly reduced.</p>
 </section>
 <section class="proof-card">
@@ -2867,7 +3494,55 @@
 <p><strong>Problem :</strong> A slow, manual onboarding process was causing delays and errors across the organisation.</p>
 <p><strong>Solution :</strong> A workflow that captures HR input, generates a unique reference, routes the next stage to Recruitment, combines the data, and sends tailored notifications to IT, Desktop Services and Facilities.</p>
 <div aria-label="ELM technology flow" class="proof-flow">
-<span>Microsoft Forms</span><b aria-hidden="true">→</b><span>Power Automate</span><b aria-hidden="true">→</b><span>SharePoint/Excel</span><b aria-hidden="true">→</b><span>Outlook/Email</span><b aria-hidden="true">→</b><span>ManageEngine ServiceDesk Plus</span>
+<span>Microsoft Forms (HR)</span><b aria-hidden="true">→</b><span>Power Automate</span><b aria-hidden="true">→</b><span>SharePoint/Excel + Outlook/Email → Microsoft Forms (Recruitment)</span><b aria-hidden="true">→</b><span>Power Automate (updates SharePoint/Excel)</span><b aria-hidden="true">→</b><span>Outlook/Email → IT / Desktop / Facilities</span><b aria-hidden="true">→</b><span>ManageEngine ServiceDesk Plus</span>
+</div>
+<div class="workflow-panel workflow-elm" role="group" aria-label="ELM technology flow interactive breakdown">
+<div class="workflow-diagram">
+<div class="workflow-node-hitbox"><a class="workflow-node" href="#workflow-elm-slide-1" data-step="1"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>Microsoft Forms</a><a class="workflow-node workflow-repeat-link" href="#workflow-elm-slide-1-again" data-step="1"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>Microsoft Forms</a><label class="workflow-visible-select" for="workflow-elm-focus-1" data-visible-step="1" aria-hidden="true"></label></div>
+<div class="workflow-connector" data-feed-step="2" aria-hidden="true"></div>
+<div class="workflow-node-hitbox"><a class="workflow-node" href="#workflow-elm-slide-2" data-step="2"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h7l5 6-5 6H4l5-6zM13 6h3l5 6-5 6h-3"/></svg></span>Power Automate</a><a class="workflow-node workflow-repeat-link" href="#workflow-elm-slide-2-again" data-step="2"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h7l5 6-5 6H4l5-6zM13 6h3l5 6-5 6h-3"/></svg></span>Power Automate</a><label class="workflow-visible-select" for="workflow-elm-focus-2" data-visible-step="2" aria-hidden="true"></label></div>
+<div class="elm-fork">
+<svg class="workflow-branch-lines elm-fork-line " data-feed-step="3" aria-hidden="true" viewBox="0 0 300 172.4" preserveAspectRatio="none"><path d="M150 0 L75 66.6"/></svg>
+<svg class="workflow-branch-lines elm-fork-line " data-feed-step="4" aria-hidden="true" viewBox="0 0 300 172.4" preserveAspectRatio="none"><path d="M150 0 L225 32"/></svg>
+<svg class="workflow-branch-lines elm-fork-line " data-feed-step="5" aria-hidden="true" viewBox="0 0 300 172.4" preserveAspectRatio="none"><path d="M225 71.2 V101.2"/></svg>
+<svg class="workflow-branch-lines elm-fork-line " data-feed-step="6" aria-hidden="true" viewBox="0 0 300 172.4" preserveAspectRatio="none"><path d="M75 105.8 L150 172.4"/></svg>
+<svg class="workflow-branch-lines elm-fork-line " data-feed-step="6" aria-hidden="true" viewBox="0 0 300 172.4" preserveAspectRatio="none"><path d="M225 140.4 L150 172.4"/></svg>
+<div class="workflow-node-hitbox elm-fork-store"><a class="workflow-node" href="#workflow-elm-slide-3" data-step="3"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg></span>SharePoint/Excel</a><a class="workflow-node workflow-repeat-link" href="#workflow-elm-slide-3-again" data-step="3"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg></span>SharePoint/Excel</a><label class="workflow-visible-select" for="workflow-elm-focus-3" data-visible-step="3" aria-hidden="true"></label></div>
+<div class="workflow-node-hitbox elm-fork-email"><a class="workflow-node" href="#workflow-elm-slide-4" data-step="4"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Outlook/Email</a><a class="workflow-node workflow-repeat-link" href="#workflow-elm-slide-4-again" data-step="4"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Outlook/Email</a><label class="workflow-visible-select" for="workflow-elm-focus-4" data-visible-step="4" aria-hidden="true"></label></div>
+<div class="workflow-node-hitbox elm-fork-form"><a class="workflow-node" href="#workflow-elm-slide-5" data-step="5"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>Microsoft Forms</a><a class="workflow-node workflow-repeat-link" href="#workflow-elm-slide-5-again" data-step="5"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>Microsoft Forms</a><label class="workflow-visible-select" for="workflow-elm-focus-5" data-visible-step="5" aria-hidden="true"></label></div>
+</div>
+<div class="workflow-node-hitbox"><a class="workflow-node" href="#workflow-elm-slide-6" data-step="6"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h7l5 6-5 6H4l5-6zM13 6h3l5 6-5 6h-3"/></svg></span>Power Automate</a><a class="workflow-node workflow-repeat-link" href="#workflow-elm-slide-6-again" data-step="6"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h7l5 6-5 6H4l5-6zM13 6h3l5 6-5 6h-3"/></svg></span>Power Automate</a><label class="workflow-visible-select" for="workflow-elm-focus-6" data-visible-step="6" aria-hidden="true"></label></div>
+<div class="workflow-connector" data-feed-step="7" aria-hidden="true"></div>
+<div class="workflow-cluster">
+<div class="workflow-node-hitbox"><a class="workflow-node" href="#workflow-elm-slide-7" data-step="7"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Outlook/Email</a><a class="workflow-node workflow-repeat-link" href="#workflow-elm-slide-7-again" data-step="7"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Outlook/Email</a><label class="workflow-visible-select" for="workflow-elm-focus-7" data-visible-step="7" aria-hidden="true"></label></div>
+<svg class="workflow-branch-lines" data-feed-step="7" aria-hidden="true" viewBox="0 0 300 34" preserveAspectRatio="none"><path d="M150 0 L50 34 M150 0 V34 M150 0 L250 34"/></svg>
+<div class="workflow-fanout">
+<div class="workflow-mini-hitbox"><a class="workflow-mini-node" href="#workflow-elm-slide-7" data-step="7">IT</a><a class="workflow-mini-node workflow-repeat-link" href="#workflow-elm-slide-7-again" data-step="7">IT</a><label class="workflow-visible-select" for="workflow-elm-focus-7" data-visible-step="7" aria-hidden="true"></label></div>
+<div class="workflow-mini-hitbox"><a class="workflow-mini-node" href="#workflow-elm-slide-7" data-step="7">Desktop</a><a class="workflow-mini-node workflow-repeat-link" href="#workflow-elm-slide-7-again" data-step="7">Desktop</a><label class="workflow-visible-select" for="workflow-elm-focus-7" data-visible-step="7" aria-hidden="true"></label></div>
+<div class="workflow-mini-hitbox"><a class="workflow-mini-node" href="#workflow-elm-slide-7" data-step="7">Facilities</a><a class="workflow-mini-node workflow-repeat-link" href="#workflow-elm-slide-7-again" data-step="7">Facilities</a><label class="workflow-visible-select" for="workflow-elm-focus-7" data-visible-step="7" aria-hidden="true"></label></div>
+</div>
+<svg class="workflow-branch-lines" data-feed-step="8" aria-hidden="true" viewBox="0 0 300 34" preserveAspectRatio="none"><path d="M50 0 L150 34 M150 0 V34 M250 0 L150 34"/></svg>
+</div>
+<div class="workflow-node-hitbox"><a class="workflow-node" href="#workflow-elm-slide-8" data-step="8"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-5-11 3 3 5-5"/></svg></span>ServiceDesk+</a><a class="workflow-node workflow-repeat-link" href="#workflow-elm-slide-8-again" data-step="8"><span class="workflow-node-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-5-11 3 3 5-5"/></svg></span>ServiceDesk+</a><label class="workflow-visible-select" for="workflow-elm-focus-8" data-visible-step="8" aria-hidden="true"></label></div>
+</div>
+<div class="workflow-breakdown" role="region" aria-label="Workflow details — swipe to navigate" tabindex="0">
+<div class="workflow-step" data-step="1"><span class="workflow-step-title">Microsoft Forms (HR)</span><span class="workflow-step-detail" id="workflow-elm-detail-1">Enforces Entra ID (Azure AD) tenant authentication and granular role-based access control (RBAC) restricted exclusively to the HR team. Captures new-starter data using required-field constraints and branching logic to ensure data integrity at ingestion.</span><span class="workflow-slide-anchor" id="workflow-elm-slide-1" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-elm-slide-1-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-elm-focus-1" name="workflow-elm-focus" tabindex="-1" aria-label="Show workflow step 1"></div>
+<div class="workflow-step" data-step="2"><span class="workflow-step-title">Power Automate Cloud Flow</span><span class="workflow-step-detail" id="workflow-elm-detail-2">Triggers via webhook on form submission, parsing the JSON payload, generating a unique reference ID, and initiating the Recruitment hand-off.</span><span class="workflow-slide-anchor" id="workflow-elm-slide-2" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-elm-slide-2-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-elm-focus-2" name="workflow-elm-focus" tabindex="-1" aria-label="Show workflow step 2"></div>
+<div class="workflow-step" data-step="3"><span class="workflow-step-title">SharePoint / Excel</span><span class="workflow-step-detail" id="workflow-elm-detail-3">Acts as the central data store, saving the initial HR input against its unique reference ID via OAuth 2.0-authenticated Microsoft 365 connectors (SharePoint REST API / Microsoft Graph API) over HTTPS, ready for stage-two updates.</span><span class="workflow-slide-anchor" id="workflow-elm-slide-3" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-elm-slide-3-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-elm-focus-3" name="workflow-elm-focus" tabindex="-1" aria-label="Show workflow step 3"></div>
+<div class="workflow-step" data-step="4"><span class="workflow-step-title">Outlook / Email</span><span class="workflow-step-detail" id="workflow-elm-detail-4">Dispatches an automated email to Recruitment containing the unique reference ID and a direct link to the second intake form, ensuring a tracked, auditable hand-off.</span><span class="workflow-slide-anchor" id="workflow-elm-slide-4" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-elm-slide-4-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-elm-focus-4" name="workflow-elm-focus" tabindex="-1" aria-label="Show workflow step 4"></div>
+<div class="workflow-step" data-step="5"><span class="workflow-step-title">Microsoft Forms (Recruitment)</span><span class="workflow-step-detail" id="workflow-elm-detail-5">Captures role-specific and technical setup requirements from Recruitment under Entra ID authentication, linking the submission back to the original HR input via the unique reference ID.</span><span class="workflow-slide-anchor" id="workflow-elm-slide-5" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-elm-slide-5-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-elm-focus-5" name="workflow-elm-focus" tabindex="-1" aria-label="Show workflow step 5"></div>
+<div class="workflow-step" data-step="6"><span class="workflow-step-title">Power Automate Cloud Flow</span><span class="workflow-step-detail" id="workflow-elm-detail-6">Triggers on Recruitment submission, matches the unique reference ID in SharePoint/Excel to merge the HR and Recruitment data into one complete input, and splits the details by department.</span><span class="workflow-slide-anchor" id="workflow-elm-slide-6" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-elm-slide-6-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-elm-focus-6" name="workflow-elm-focus" tabindex="-1" aria-label="Show workflow step 6"></div>
+<div class="workflow-step" data-step="7"><span class="workflow-step-title">Outlook/Email</span><span class="workflow-step-detail" id="workflow-elm-detail-7">Applies least-privilege data sharing by sending tailored emails to IT, Desktop Services, and Facilities, ensuring each team sees only the specific information required for their setup tasks.</span><span class="workflow-slide-anchor" id="workflow-elm-slide-7" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-elm-slide-7-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-elm-focus-7" name="workflow-elm-focus" tabindex="-1" aria-label="Show workflow step 7"></div>
+<div class="workflow-step" data-step="8"><span class="workflow-step-title">ManageEngine ServiceDesk Plus</span><span class="workflow-step-detail" id="workflow-elm-detail-8">Ingests the IT request via automated mail-to-ticket rules, auto-categorising the onboarding ticket, applying SLA timeframes, and logging an auditable trail in the support queue.</span><span class="workflow-slide-anchor" id="workflow-elm-slide-8" aria-hidden="true"></span><span class="workflow-slide-anchor" id="workflow-elm-slide-8-again" aria-hidden="true"></span><input type="radio" class="workflow-native-focus" id="workflow-elm-focus-8" name="workflow-elm-focus" tabindex="-1" aria-label="Show workflow step 8"></div>
+</div>
+<span class="workflow-reveal-marker" data-step="1" aria-hidden="true"></span>
+<span class="workflow-reveal-marker" data-step="2" aria-hidden="true"></span>
+<span class="workflow-reveal-marker" data-step="3" aria-hidden="true"></span>
+<span class="workflow-reveal-marker" data-step="4" aria-hidden="true"></span>
+<span class="workflow-reveal-marker" data-step="5" aria-hidden="true"></span>
+<span class="workflow-reveal-marker" data-step="6" aria-hidden="true"></span>
+<span class="workflow-reveal-marker" data-step="7" aria-hidden="true"></span>
+<span class="workflow-reveal-marker" data-step="8" aria-hidden="true"></span>
 </div>
 <p class="proof-result"><strong>Outcome :</strong> A clearer, faster, more secure and more reliable process, with each team receiving only the information it needs.</p>
 </section>
@@ -2877,7 +3552,6 @@
 <p>I work to cultivate an environment where people are inspired to contribute to innovation and support each other to grow. I pay close attention to people’s communication styles, strengths, motivations, where responsibilities overlap, and concerns. I adapt how I communicate so each person is understood and ultimately understands the solutions I implement. This step is essential in building trust, encouraging quick, seamless adoption, and ensuring people feel included in changes that affect their day-to-day work. Knowledge is always shared and innovation encouraged through conversation.</p>
 <p>I produce both detailed technical documentation/real-time problem analysis for support and operational teams, as well as simple user-focused non-technical guides/videos that help colleagues confidently adopt new systems and processes with reduced friction where necessary.</p>
 <p>This is why the Automation Engineer position at MuchBetter appeals to me; it’s a fitting opportunity to do what I naturally do best.</p>
-<p>I’d appreciate it if you could include the word “Odyssey” in your reply to let me know a human has personally reviewed and considered this application.</p>
 <p>Thank you for your time.</p>
 <p>Osh</p>
 <div class="signoff-image" style="margin-top:1.4rem; max-width:570px;">
@@ -2900,7 +3574,7 @@
 </button>
 </div>
 <div class="cv-contact">
-<span><a href="mailto:osh@deepline.support?subject=RE%3A%20Automation%20Engineer%20%40%20MuchBetter&amp;body=%0A%0A%0A-----%20Original%20Message%20-----%0ASubject%3A%20Automation%20Engineer%20%40%20MuchBetter%0A%0AHi%20MuchBetter%20team%0A%0AMy%20path%20into%20IT%20has%20been%20entirely%20self-built.%20With%20no%20prior%20IT%20training%20or%20technical%20background%2C%20I%20taught%20myself%20from%20the%20ground%20up%2C%20adapting%20quickly%2C%20tackling%20complex%20operational%20challenges%20and%20developing%20practical%20solutions%20that%20improve%20how%20teams%20work.%20Coming%20from%20a%20creative%20background%20has%20shaped%20how%20I%20approach%20technical%20work%2C%20bringing%20a%20fresh%20perspective%20to%20problem-solving%20and%20a%20natural%20drive%20to%20find%20better%20ways%20of%20doing%20things.%20I%20seek%20first%20to%20deeply%20understand%20the%20problem%2C%20the%20people%20affected%2C%20and%20the%20process%20behind%20it%20before%20deciding%20what%20to%20build.%0A%0AFor%20six%20years%2C%20I%20supported%20business-critical%20systems%20in%20a%2024%2F7%20fintech%20IT%20Command%20Centre%2C%20working%2012-hour%2C%20four-on%2Ffour-off%20day%2Fnight%20shifts.%20The%20role%20involved%20technical%20troubleshooting%2C%20monitoring%20server%20and%20network%20alerts%2C%20prioritising%20incidents%20to%20SLAs%2C%20coordinating%20escalations%20and%20supporting%20live%20operations.%0A%0AMuch%20of%20my%20work%20brought%20me%20into%20close%20contact%20with%20specialist%20teams%20across%20Application%20Support%2C%20Infrastructure%2C%20Networks%2C%20Data%20Warehouse%2C%20Middleware%20and%20Development.%20Beyond%20coordinating%20their%20involvement%20in%20incidents%2C%20I%20took%20on%20responsibilities%20previously%20handled%20by%20these%20departments%2C%20learning%20their%20processes%2C%20taking%20ownership%20of%20recurring%20tasks%20and%20finding%20ways%20to%20make%20them%20more%20efficient.%0A%0AThe%20following%20are%20two%20examples%20of%20end-to-end%20%27human-in-the-loop%27%20workflow%20solutions%20I%20architected%2C%20both%20recognised%20internally%20and%20nominated%20for%20awards%20%3A%0A%0ADynamic%20SQL%20Commands%0A%0AProblem%20%3A%20Loan%20and%20arrears%20adjustments%20were%20being%20calculated%20manually%20and%20applied%20through%20IBM%20iSeries.%20The%20process%20was%20slow%20and%20errors%20were%20common%2C%20with%20significant%20stakeholder%20impact.%0A%0ASolution%20%3A%20A%20request%20flow%20that%20lets%20the%20Transactions%20team%20submit%20an%20adjustment%20via%20a%20form%2C%20then%20automatically%20calculates%20and%20generates%20the%20appropriate%20SQL%20commands%20for%20secure%20execution%20by%20IT%20through%20IBM%20SQL.%0A%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20pro-code%20SQL%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%20%E2%86%92%20IBM%20i%20ACS%20SQL%0A%0AOutcome%20%3A%20Manual%20calculations%20and%20checks%20were%20removed.%20Work%20that%20took%202%E2%80%933%20days%20across%20several%20departments%20now%20takes%202%E2%80%933%20minutes%2C%20with%20accountability%20correctly%20redistributed%2C%20live-environment%20security%20protocols%20maintained%2C%20and%20error%20risk%20significantly%20reduced.%0A%0AEmployee%20Lifecycle%20Management%20%28ELM%29%0A%0AProblem%20%3A%20A%20slow%2C%20manual%20onboarding%20process%20was%20causing%20delays%20and%20errors%20across%20the%20organisation.%0A%0ASolution%20%3A%20A%20workflow%20that%20captures%20HR%20input%2C%20generates%20a%20unique%20reference%2C%20routes%20the%20next%20stage%20to%20Recruitment%2C%20combines%20the%20data%2C%20and%20sends%20tailored%20notifications%20to%20IT%2C%20Desktop%20Services%20and%20Facilities.%0A%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20SharePoint%2FExcel%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%0A%0AOutcome%20%3A%20A%20clearer%2C%20faster%2C%20more%20secure%20and%20more%20reliable%20process%2C%20with%20each%20team%20receiving%20only%20the%20information%20it%20needs.%0A%0AThese%20are%20just%20two%20examples%20of%20improvements%20I%20delivered%20alongside%20my%20core%20support%20duties.%20Other%20work%20includes%20numerous%20batch-scripted%20utilities%2C%20low-code%2Fpro-code%20automations%20and%20web-based%20tools.%0A%0ANo%20one%20asked%20me%20to%20build%20these%20systems.%20I%20acted%20because%20improving%20efficiency%20has%20become%20a%20natural%20extension%20of%20my%20approach%20to%20any%20job.%20My%20approach%20is%20simple%3A%20set%20the%20standard%2C%20take%20ownership%2C%20build%20trust%2C%20make%20clear%20decisions%2C%20and%20follow%20through.%20Problems%20are%20met%20with%20solutions%2C%20never%20blame.%0A%0AI%20work%20to%20cultivate%20an%20environment%20where%20people%20are%20inspired%20to%20contribute%20to%20innovation%20and%20support%20each%20other%20to%20grow.%20I%20pay%20close%20attention%20to%20people%E2%80%99s%20communication%20styles%2C%20strengths%2C%20motivations%2C%20where%20responsibilities%20overlap%2C%20and%20concerns.%20I%20adapt%20how%20I%20communicate%20so%20each%20person%20is%20understood%20and%20ultimately%20understands%20the%20solutions%20I%20implement.%20This%20step%20is%20essential%20in%20building%20trust%2C%20encouraging%20quick%2C%20seamless%20adoption%2C%20and%20ensuring%20people%20feel%20included%20in%20changes%20that%20affect%20their%20day-to-day%20work.%20Knowledge%20is%20always%20shared%20and%20innovation%20encouraged%20through%20conversation.%0A%0AI%20produce%20both%20detailed%20technical%20documentation%2Freal-time%20problem%20analysis%20for%20support%20and%20operational%20teams%2C%20as%20well%20as%20simple%20user-focused%20non-technical%20guides%2Fvideos%20that%20help%20colleagues%20confidently%20adopt%20new%20systems%20and%20processes%20with%20reduced%20friction%20where%20necessary.%0A%0AThis%20is%20why%20the%20Automation%20Engineer%20position%20at%20MuchBetter%20appeals%20to%20me%3B%20it%E2%80%99s%20a%20fitting%20opportunity%20to%20do%20what%20I%20naturally%20do%20best.%0A%0AI%E2%80%99d%20appreciate%20it%20if%20you%20could%20include%20the%20word%20%E2%80%9COdyssey%E2%80%9D%20in%20your%20reply%20to%20let%20me%20know%20a%20human%20has%20personally%20reviewed%20and%20considered%20this%20application.%0A%0AThank%20you%20for%20your%20time.%0A%0AOsh">osh@deepline.support</a></span>
+<span><a href="mailto:osh@deepline.support?subject=RE%3A%20Automation%20Engineer%20%40%20MuchBetter&amp;body=%0D%0A%0D%0A%0D%0A-----%20Original%20Message%20-----%0D%0ASubject%3A%20Automation%20Engineer%20%40%20MuchBetter%0D%0A%0D%0AHi%20MuchBetter%20team%0D%0A%0D%0AMy%20path%20into%20IT%20has%20been%20entirely%20self-built.%20With%20no%20prior%20IT%20training%20or%20technical%20background%2C%20I%20taught%20myself%20from%20the%20ground%20up%2C%20adapting%20quickly%2C%20tackling%20complex%20operational%20challenges%20and%20developing%20practical%20solutions%20that%20improve%20how%20teams%20work.%20Coming%20from%20a%20creative%20background%20has%20shaped%20how%20I%20approach%20technical%20work%2C%20bringing%20a%20fresh%20perspective%20to%20problem-solving%20and%20a%20natural%20drive%20to%20find%20better%20ways%20of%20doing%20things.%20I%20seek%20first%20to%20deeply%20understand%20the%20problem%2C%20the%20people%20affected%2C%20and%20the%20process%20behind%20it%20before%20deciding%20what%20to%20build.%0D%0A%0D%0AFor%20six%20years%2C%20I%20supported%20business-critical%20systems%20in%20a%2024%2F7%20fintech%20IT%20Command%20Centre%2C%20working%2012-hour%2C%20four-on%2Ffour-off%20day%2Fnight%20shifts.%20The%20role%20involved%20technical%20troubleshooting%2C%20monitoring%20server%20and%20network%20alerts%2C%20prioritising%20incidents%20to%20SLAs%2C%20coordinating%20escalations%20and%20supporting%20live%20operations.%0D%0A%0D%0AMuch%20of%20my%20work%20brought%20me%20into%20close%20contact%20with%20specialist%20teams%20across%20Application%20Support%2C%20Infrastructure%2C%20Networks%2C%20Security%2C%20Data%20Warehouse%2C%20Middleware%2C%20Change%20Management%20and%20Development.%20Beyond%20coordinating%20their%20involvement%20in%20incidents%2C%20I%20took%20on%20responsibilities%20previously%20handled%20by%20these%20departments%2C%20learning%20their%20processes%2C%20taking%20ownership%20of%20recurring%20tasks%20and%20finding%20ways%20to%20make%20them%20more%20efficient.%0D%0A%0D%0AThe%20following%20are%20two%20examples%20of%20enterprise%20end-to-end%20%27human-in-the-loop%27%20workflow%20solutions%20I%20architected%2C%20both%20recognised%20internally%20and%20nominated%20for%20awards%20%3A%0D%0A%0D%0ADynamic%20SQL%20Commands%0D%0A%0D%0AProblem%20%3A%20Loan%20and%20arrears%20adjustments%20were%20being%20calculated%20manually%20and%20applied%20through%20IBM%20iSeries.%20The%20process%20was%20slow%20and%20errors%20were%20common%2C%20with%20significant%20stakeholder%20impact.%0D%0A%0D%0ASolution%20%3A%20A%20request%20flow%20that%20lets%20the%20Transactions%20team%20submit%20an%20adjustment%20via%20a%20form%2C%20then%20automatically%20calculates%20and%20generates%20the%20appropriate%20SQL%20commands%20for%20secure%20execution%20by%20IT%20through%20IBM%20SQL.%0D%0A%0D%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20pro-code%20SQL%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%20%E2%86%92%20IBM%20i%20ACS%20SQL%0D%0A%0D%0AOutcome%20%3A%20Manual%20calculations%20and%20checks%20were%20removed.%20Work%20that%20took%202%E2%80%933%20days%20across%20several%20departments%20now%20takes%202%E2%80%933%20minutes%2C%20with%20accountability%20correctly%20redistributed%2C%20live-environment%20security%20protocols%20maintained%2C%20and%20error%20risk%20significantly%20reduced.%0D%0A%0D%0AEmployee%20Lifecycle%20Management%20%28ELM%29%0D%0A%0D%0AProblem%20%3A%20A%20slow%2C%20manual%20onboarding%20process%20was%20causing%20delays%20and%20errors%20across%20the%20organisation.%0D%0A%0D%0ASolution%20%3A%20A%20workflow%20that%20captures%20HR%20input%2C%20generates%20a%20unique%20reference%2C%20routes%20the%20next%20stage%20to%20Recruitment%2C%20combines%20the%20data%2C%20and%20sends%20tailored%20notifications%20to%20IT%2C%20Desktop%20Services%20and%20Facilities.%0D%0A%0D%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20SharePoint%2FExcel%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%0D%0A%0D%0AOutcome%20%3A%20A%20clearer%2C%20faster%2C%20more%20secure%20and%20more%20reliable%20process%2C%20with%20each%20team%20receiving%20only%20the%20information%20it%20needs.%0D%0A%0D%0AFor%20more%20in-depth%20technical%20diagrams%2C%20please%20visit%20%3A%20https%3A%2F%2Fdeepline.support%2Fosh%2Fcv%2Fmuchbetter%0D%0A%0D%0AThese%20are%20just%20two%20examples%20of%20improvements%20I%20delivered%20alongside%20my%20core%20support%20duties.%20Other%20work%20includes%20numerous%20batch-scripted%20utilities%2C%20low-code%2Fpro-code%20automations%20and%20web-based%20tools.%0D%0A%0D%0ANo%20one%20asked%20me%20to%20build%20these%20systems.%20I%20acted%20because%20improving%20efficiency%20has%20become%20a%20natural%20extension%20of%20my%20approach%20to%20any%20job.%20My%20approach%20is%20simple%3A%20set%20the%20standard%2C%20take%20ownership%2C%20build%20trust%2C%20make%20clear%20decisions%2C%20and%20follow%20through.%20Problems%20are%20met%20with%20solutions%2C%20never%20blame.%0D%0A%0D%0AI%20work%20to%20cultivate%20an%20environment%20where%20people%20are%20inspired%20to%20contribute%20to%20innovation%20and%20support%20each%20other%20to%20grow.%20I%20pay%20close%20attention%20to%20people%E2%80%99s%20communication%20styles%2C%20strengths%2C%20motivations%2C%20where%20responsibilities%20overlap%2C%20and%20concerns.%20I%20adapt%20how%20I%20communicate%20so%20each%20person%20is%20understood%20and%20ultimately%20understands%20the%20solutions%20I%20implement.%20This%20step%20is%20essential%20in%20building%20trust%2C%20encouraging%20quick%2C%20seamless%20adoption%2C%20and%20ensuring%20people%20feel%20included%20in%20changes%20that%20affect%20their%20day-to-day%20work.%20Knowledge%20is%20always%20shared%20and%20innovation%20encouraged%20through%20conversation.%0D%0A%0D%0AI%20produce%20both%20detailed%20technical%20documentation%2Freal-time%20problem%20analysis%20for%20support%20and%20operational%20teams%2C%20as%20well%20as%20simple%20user-focused%20non-technical%20guides%2Fvideos%20that%20help%20colleagues%20confidently%20adopt%20new%20systems%20and%20processes%20with%20reduced%20friction%20where%20necessary.%0D%0A%0D%0AThis%20is%20why%20the%20Automation%20Engineer%20position%20at%20MuchBetter%20appeals%20to%20me%3B%20it%E2%80%99s%20a%20fitting%20opportunity%20to%20do%20what%20I%20naturally%20do%20best.%0D%0A%0D%0AThank%20you%20for%20your%20time.%0D%0A%0D%0AOsh">osh@deepline.support</a></span>
 <span><a href="tel:+447522558158">(+44) 07522 558 158</a></span>
 <span class="cv-location"><svg aria-hidden="true" class="cv-pin" viewbox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 10.1A3.1 3.1 0 1 1 12 5.9a3.1 3.1 0 0 1 0 6.2Z"></path></svg><span>United Kingdom</span></span>
 <span>Speaks English</span>
@@ -2924,11 +3598,11 @@
 <p>Hybrid 4on/4off 12-hour day/night shift rotation supporting a security-focused fintech environment (B2B SaaS). Operates as the escalation ceiling for the first line team. Provides advanced second and third level technical support.</p>
 <ul>
 <li>Spearheads automation and modernisation of legacy workflows, reducing manual effort and error rates.</li>
-<li>Architects and delivers end-to-end automation solutions, streamlining processes from the ground up, adept at leveraging LLMs, Microsoft Power Platform (Power Automate) / SQL / HTML / C# / JavaScript / Batch Script / IBM iSeries / Appian / Jenkins etc.</li>
+<li>Architects and delivers end-to-end automation solutions, streamlining processes from the ground up. Platform-agnostic, adept at leveraging LLMs, Microsoft Power Platform (Power Automate) / SQL / HTML / C# / JavaScript / Batch Script / PowerShell / REST APIs / IBM iSeries / Appian / Jenkins / Git etc.</li>
 <li>Identifies flaws in active processes and procedures causing repeat pattern backlogs. Counters bottlenecks by redesigning request flows from an end-user perspective, significantly accelerating resolution times.</li>
 <li>Achieves the highest volume of quality request resolutions per annum in respective field.</li>
 </ul>
-<p>Grounded in ITIL framework with firm Microsoft desktop/server application knowledge. Carries out remote hardware/software troubleshooting across the organisation to diagnose and deliver workable solutions via telecom. Triages and prioritises incidents to SLA. Oversees server/network alert monitoring. Pre-emptively identifies and escalates service-impacting severity incidents. Executes out-of-hours escalation procedure when deemed necessary. Documents incident investigations (i.e. event timelines, troubleshooting procedures/steps taken, workarounds, solutions) contributing to knowledge sharing and continuous service improvement (Confluence/Jira). Heads daily operational briefings, communicating ongoing incidents, priorities and escalations across technical teams. Initiates scheduled patches/deployments into live and test environments. Performs BAU operational tasks. Assists with hardware/asset management. Manages helpdesk queues (ManageEngine). Configures SSO, MFA, VPN, device setup, password resets, mailbox/system access etc. Creates and manages user accounts, security groups, distribution lists, licences etc. Responsible for on/offboarding. Administers the Microsoft 365 ecosystem, incl. AD / Azure / Exchange / Entra / Intune / OneDrive / SharePoint etc. Mentors junior technicians.</p>
+<p>Grounded in ITIL framework with firm Microsoft desktop/server application knowledge. Carries out remote hardware/software troubleshooting across the organisation to diagnose and deliver workable solutions via telecom. Triages and prioritises incidents to SLA. Oversees server/network alert monitoring. Pre-emptively identifies and escalates service-impacting severity incidents. Executes out-of-hours escalation procedure when deemed necessary. Documents incident investigations (i.e. event timelines, troubleshooting procedures/steps taken, workarounds, solutions) contributing to knowledge sharing and continuous service improvement (Confluence/Jira - internal knowledge bases/wikis/technical blogs). Heads daily operational briefings, communicating ongoing incidents, priorities and escalations across technical teams. Initiates scheduled patches/deployments into live and test environments. Performs BAU operational tasks. Administers enterprise backup and disaster recovery (DR) operations for mission-critical financial datasets via Veeam Backup &amp; Replication and IBM Tape System Library Manager (TSLM), managing IBM TS4300 LTO Ultrium media pools, governing tape drive I/O, and air-gapped off-site retention/recall lifecycles. Assists with hardware/asset management. Manages helpdesk queues (ManageEngine). Configures SSO, MFA, VPN, device setup, password resets, mailbox/system access etc. Creates and manages user accounts, security groups, distribution lists, licences etc. Responsible for on/offboarding. Administers the Microsoft 365 ecosystem, incl. AD / Azure / Exchange / Entra / Intune / OneDrive / SharePoint etc. Mentors junior technicians.</p>
 </div>
 <input autocomplete="off" aria-label="Toggle cv it command centre" class="mobile-detail-toggle" id="cv-it-command-centre-toggle" type="checkbox"/></details>
 
@@ -3024,12 +3698,16 @@
 
 <details open class="faq-item" id="faq-stack">
 <summary><span class="desktop-summary-content">What is your software stack?</span></summary><label class="mobile-summary-toggle" for="faq-stack-toggle">What is your software stack?</label>
-<p class="faq-answer"><span class="marker faq-answer-highlight">No fixed stack.</span> I adapt to whatever tools are available/best suited to achieve the desired outcome.</p>
+<p class="faq-answer"><span class="marker faq-answer-highlight">No fixed stack.</span> (Tool-agnostic) I adapt to whatever tools are available/best suited to achieve the desired outcome.</p>
 <input autocomplete="off" aria-label="Toggle faq stack" class="mobile-detail-toggle" id="faq-stack-toggle" type="checkbox"/></details>
 
+<details open class="faq-item" id="faq-website">
+<summary><span class="desktop-summary-content">Did you build this website yourself?</span></summary><label class="mobile-summary-toggle" for="faq-website-toggle">Did you build this website yourself?</label>
+<p class="faq-answer"><span class="marker faq-answer-highlight">Yes.</span> Custom-built. My design, my architecture.<br/><span style="font-size:clamp(0.874rem, 0.8455rem + 0.171vw, 0.969rem)">Sites by me: &nbsp; <a href="https://deepline.support" target="_blank" rel="noopener noreferrer">deepline.support ↗</a> &nbsp; <a href="https://overgrown.band" target="_blank" rel="noopener noreferrer">overgrown.band ↗</a> &nbsp; <a href="https://helpinghandchalk.co.uk" target="_blank" rel="noopener noreferrer">helpinghandchalk.co.uk ↗</a></span></p>
+<input autocomplete="off" aria-label="Toggle faq website" class="mobile-detail-toggle" id="faq-website-toggle" type="checkbox"/></details>
 <details open class="faq-item" id="faq-contact">
 <summary><span class="desktop-summary-content">What is the easiest way to contact you?</span></summary><label class="mobile-summary-toggle" for="faq-contact-toggle">What is the easiest way to contact you?</label>
-<p class="faq-answer"><a class="faq-reply-mini" href="mailto:osh@deepline.support?subject=RE%3A%20Automation%20Engineer%20%40%20MuchBetter&amp;body=%0A%0A%0A-----%20Original%20Message%20-----%0ASubject%3A%20Automation%20Engineer%20%40%20MuchBetter%0A%0AHi%20MuchBetter%20team%0A%0AMy%20path%20into%20IT%20has%20been%20entirely%20self-built.%20With%20no%20prior%20IT%20training%20or%20technical%20background%2C%20I%20taught%20myself%20from%20the%20ground%20up%2C%20adapting%20quickly%2C%20tackling%20complex%20operational%20challenges%20and%20developing%20practical%20solutions%20that%20improve%20how%20teams%20work.%20Coming%20from%20a%20creative%20background%20has%20shaped%20how%20I%20approach%20technical%20work%2C%20bringing%20a%20fresh%20perspective%20to%20problem-solving%20and%20a%20natural%20drive%20to%20find%20better%20ways%20of%20doing%20things.%20I%20seek%20first%20to%20deeply%20understand%20the%20problem%2C%20the%20people%20affected%2C%20and%20the%20process%20behind%20it%20before%20deciding%20what%20to%20build.%0A%0AFor%20six%20years%2C%20I%20supported%20business-critical%20systems%20in%20a%2024%2F7%20fintech%20IT%20Command%20Centre%2C%20working%2012-hour%2C%20four-on%2Ffour-off%20day%2Fnight%20shifts.%20The%20role%20involved%20technical%20troubleshooting%2C%20monitoring%20server%20and%20network%20alerts%2C%20prioritising%20incidents%20to%20SLAs%2C%20coordinating%20escalations%20and%20supporting%20live%20operations.%0A%0AMuch%20of%20my%20work%20brought%20me%20into%20close%20contact%20with%20specialist%20teams%20across%20Application%20Support%2C%20Infrastructure%2C%20Networks%2C%20Data%20Warehouse%2C%20Middleware%20and%20Development.%20Beyond%20coordinating%20their%20involvement%20in%20incidents%2C%20I%20took%20on%20responsibilities%20previously%20handled%20by%20these%20departments%2C%20learning%20their%20processes%2C%20taking%20ownership%20of%20recurring%20tasks%20and%20finding%20ways%20to%20make%20them%20more%20efficient.%0A%0AThe%20following%20are%20two%20examples%20of%20end-to-end%20%27human-in-the-loop%27%20workflow%20solutions%20I%20architected%2C%20both%20recognised%20internally%20and%20nominated%20for%20awards%20%3A%0A%0ADynamic%20SQL%20Commands%0A%0AProblem%20%3A%20Loan%20and%20arrears%20adjustments%20were%20being%20calculated%20manually%20and%20applied%20through%20IBM%20iSeries.%20The%20process%20was%20slow%20and%20errors%20were%20common%2C%20with%20significant%20stakeholder%20impact.%0A%0ASolution%20%3A%20A%20request%20flow%20that%20lets%20the%20Transactions%20team%20submit%20an%20adjustment%20via%20a%20form%2C%20then%20automatically%20calculates%20and%20generates%20the%20appropriate%20SQL%20commands%20for%20secure%20execution%20by%20IT%20through%20IBM%20SQL.%0A%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20pro-code%20SQL%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%20%E2%86%92%20IBM%20i%20ACS%20SQL%0A%0AOutcome%20%3A%20Manual%20calculations%20and%20checks%20were%20removed.%20Work%20that%20took%202%E2%80%933%20days%20across%20several%20departments%20now%20takes%202%E2%80%933%20minutes%2C%20with%20accountability%20correctly%20redistributed%2C%20live-environment%20security%20protocols%20maintained%2C%20and%20error%20risk%20significantly%20reduced.%0A%0AEmployee%20Lifecycle%20Management%20%28ELM%29%0A%0AProblem%20%3A%20A%20slow%2C%20manual%20onboarding%20process%20was%20causing%20delays%20and%20errors%20across%20the%20organisation.%0A%0ASolution%20%3A%20A%20workflow%20that%20captures%20HR%20input%2C%20generates%20a%20unique%20reference%2C%20routes%20the%20next%20stage%20to%20Recruitment%2C%20combines%20the%20data%2C%20and%20sends%20tailored%20notifications%20to%20IT%2C%20Desktop%20Services%20and%20Facilities.%0A%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20SharePoint%2FExcel%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%0A%0AOutcome%20%3A%20A%20clearer%2C%20faster%2C%20more%20secure%20and%20more%20reliable%20process%2C%20with%20each%20team%20receiving%20only%20the%20information%20it%20needs.%0A%0AThese%20are%20just%20two%20examples%20of%20improvements%20I%20delivered%20alongside%20my%20core%20support%20duties.%20Other%20work%20includes%20numerous%20batch-scripted%20utilities%2C%20low-code%2Fpro-code%20automations%20and%20web-based%20tools.%0A%0ANo%20one%20asked%20me%20to%20build%20these%20systems.%20I%20acted%20because%20improving%20efficiency%20has%20become%20a%20natural%20extension%20of%20my%20approach%20to%20any%20job.%20My%20approach%20is%20simple%3A%20set%20the%20standard%2C%20take%20ownership%2C%20build%20trust%2C%20make%20clear%20decisions%2C%20and%20follow%20through.%20Problems%20are%20met%20with%20solutions%2C%20never%20blame.%0A%0AI%20work%20to%20cultivate%20an%20environment%20where%20people%20are%20inspired%20to%20contribute%20to%20innovation%20and%20support%20each%20other%20to%20grow.%20I%20pay%20close%20attention%20to%20people%E2%80%99s%20communication%20styles%2C%20strengths%2C%20motivations%2C%20where%20responsibilities%20overlap%2C%20and%20concerns.%20I%20adapt%20how%20I%20communicate%20so%20each%20person%20is%20understood%20and%20ultimately%20understands%20the%20solutions%20I%20implement.%20This%20step%20is%20essential%20in%20building%20trust%2C%20encouraging%20quick%2C%20seamless%20adoption%2C%20and%20ensuring%20people%20feel%20included%20in%20changes%20that%20affect%20their%20day-to-day%20work.%20Knowledge%20is%20always%20shared%20and%20innovation%20encouraged%20through%20conversation.%0A%0AI%20produce%20both%20detailed%20technical%20documentation%2Freal-time%20problem%20analysis%20for%20support%20and%20operational%20teams%2C%20as%20well%20as%20simple%20user-focused%20non-technical%20guides%2Fvideos%20that%20help%20colleagues%20confidently%20adopt%20new%20systems%20and%20processes%20with%20reduced%20friction%20where%20necessary.%0A%0AThis%20is%20why%20the%20Automation%20Engineer%20position%20at%20MuchBetter%20appeals%20to%20me%3B%20it%E2%80%99s%20a%20fitting%20opportunity%20to%20do%20what%20I%20naturally%20do%20best.%0A%0AI%E2%80%99d%20appreciate%20it%20if%20you%20could%20include%20the%20word%20%E2%80%9COdyssey%E2%80%9D%20in%20your%20reply%20to%20let%20me%20know%20a%20human%20has%20personally%20reviewed%20and%20considered%20this%20application.%0A%0AThank%20you%20for%20your%20time.%0A%0AOsh"><span>REPLY</span></a> by email, or use the <span class="marker faq-answer-highlight">icons below</span> to set up an instant chat/call with me via your preferred app.</p>
+<p class="faq-answer"><a class="faq-reply-mini" href="mailto:osh@deepline.support?subject=RE%3A%20Automation%20Engineer%20%40%20MuchBetter&amp;body=%0D%0A%0D%0A%0D%0A-----%20Original%20Message%20-----%0D%0ASubject%3A%20Automation%20Engineer%20%40%20MuchBetter%0D%0A%0D%0AHi%20MuchBetter%20team%0D%0A%0D%0AMy%20path%20into%20IT%20has%20been%20entirely%20self-built.%20With%20no%20prior%20IT%20training%20or%20technical%20background%2C%20I%20taught%20myself%20from%20the%20ground%20up%2C%20adapting%20quickly%2C%20tackling%20complex%20operational%20challenges%20and%20developing%20practical%20solutions%20that%20improve%20how%20teams%20work.%20Coming%20from%20a%20creative%20background%20has%20shaped%20how%20I%20approach%20technical%20work%2C%20bringing%20a%20fresh%20perspective%20to%20problem-solving%20and%20a%20natural%20drive%20to%20find%20better%20ways%20of%20doing%20things.%20I%20seek%20first%20to%20deeply%20understand%20the%20problem%2C%20the%20people%20affected%2C%20and%20the%20process%20behind%20it%20before%20deciding%20what%20to%20build.%0D%0A%0D%0AFor%20six%20years%2C%20I%20supported%20business-critical%20systems%20in%20a%2024%2F7%20fintech%20IT%20Command%20Centre%2C%20working%2012-hour%2C%20four-on%2Ffour-off%20day%2Fnight%20shifts.%20The%20role%20involved%20technical%20troubleshooting%2C%20monitoring%20server%20and%20network%20alerts%2C%20prioritising%20incidents%20to%20SLAs%2C%20coordinating%20escalations%20and%20supporting%20live%20operations.%0D%0A%0D%0AMuch%20of%20my%20work%20brought%20me%20into%20close%20contact%20with%20specialist%20teams%20across%20Application%20Support%2C%20Infrastructure%2C%20Networks%2C%20Security%2C%20Data%20Warehouse%2C%20Middleware%2C%20Change%20Management%20and%20Development.%20Beyond%20coordinating%20their%20involvement%20in%20incidents%2C%20I%20took%20on%20responsibilities%20previously%20handled%20by%20these%20departments%2C%20learning%20their%20processes%2C%20taking%20ownership%20of%20recurring%20tasks%20and%20finding%20ways%20to%20make%20them%20more%20efficient.%0D%0A%0D%0AThe%20following%20are%20two%20examples%20of%20enterprise%20end-to-end%20%27human-in-the-loop%27%20workflow%20solutions%20I%20architected%2C%20both%20recognised%20internally%20and%20nominated%20for%20awards%20%3A%0D%0A%0D%0ADynamic%20SQL%20Commands%0D%0A%0D%0AProblem%20%3A%20Loan%20and%20arrears%20adjustments%20were%20being%20calculated%20manually%20and%20applied%20through%20IBM%20iSeries.%20The%20process%20was%20slow%20and%20errors%20were%20common%2C%20with%20significant%20stakeholder%20impact.%0D%0A%0D%0ASolution%20%3A%20A%20request%20flow%20that%20lets%20the%20Transactions%20team%20submit%20an%20adjustment%20via%20a%20form%2C%20then%20automatically%20calculates%20and%20generates%20the%20appropriate%20SQL%20commands%20for%20secure%20execution%20by%20IT%20through%20IBM%20SQL.%0D%0A%0D%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20pro-code%20SQL%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%20%E2%86%92%20IBM%20i%20ACS%20SQL%0D%0A%0D%0AOutcome%20%3A%20Manual%20calculations%20and%20checks%20were%20removed.%20Work%20that%20took%202%E2%80%933%20days%20across%20several%20departments%20now%20takes%202%E2%80%933%20minutes%2C%20with%20accountability%20correctly%20redistributed%2C%20live-environment%20security%20protocols%20maintained%2C%20and%20error%20risk%20significantly%20reduced.%0D%0A%0D%0AEmployee%20Lifecycle%20Management%20%28ELM%29%0D%0A%0D%0AProblem%20%3A%20A%20slow%2C%20manual%20onboarding%20process%20was%20causing%20delays%20and%20errors%20across%20the%20organisation.%0D%0A%0D%0ASolution%20%3A%20A%20workflow%20that%20captures%20HR%20input%2C%20generates%20a%20unique%20reference%2C%20routes%20the%20next%20stage%20to%20Recruitment%2C%20combines%20the%20data%2C%20and%20sends%20tailored%20notifications%20to%20IT%2C%20Desktop%20Services%20and%20Facilities.%0D%0A%0D%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20SharePoint%2FExcel%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%0D%0A%0D%0AOutcome%20%3A%20A%20clearer%2C%20faster%2C%20more%20secure%20and%20more%20reliable%20process%2C%20with%20each%20team%20receiving%20only%20the%20information%20it%20needs.%0D%0A%0D%0AFor%20more%20in-depth%20technical%20diagrams%2C%20please%20visit%20%3A%20https%3A%2F%2Fdeepline.support%2Fosh%2Fcv%2Fmuchbetter%0D%0A%0D%0AThese%20are%20just%20two%20examples%20of%20improvements%20I%20delivered%20alongside%20my%20core%20support%20duties.%20Other%20work%20includes%20numerous%20batch-scripted%20utilities%2C%20low-code%2Fpro-code%20automations%20and%20web-based%20tools.%0D%0A%0D%0ANo%20one%20asked%20me%20to%20build%20these%20systems.%20I%20acted%20because%20improving%20efficiency%20has%20become%20a%20natural%20extension%20of%20my%20approach%20to%20any%20job.%20My%20approach%20is%20simple%3A%20set%20the%20standard%2C%20take%20ownership%2C%20build%20trust%2C%20make%20clear%20decisions%2C%20and%20follow%20through.%20Problems%20are%20met%20with%20solutions%2C%20never%20blame.%0D%0A%0D%0AI%20work%20to%20cultivate%20an%20environment%20where%20people%20are%20inspired%20to%20contribute%20to%20innovation%20and%20support%20each%20other%20to%20grow.%20I%20pay%20close%20attention%20to%20people%E2%80%99s%20communication%20styles%2C%20strengths%2C%20motivations%2C%20where%20responsibilities%20overlap%2C%20and%20concerns.%20I%20adapt%20how%20I%20communicate%20so%20each%20person%20is%20understood%20and%20ultimately%20understands%20the%20solutions%20I%20implement.%20This%20step%20is%20essential%20in%20building%20trust%2C%20encouraging%20quick%2C%20seamless%20adoption%2C%20and%20ensuring%20people%20feel%20included%20in%20changes%20that%20affect%20their%20day-to-day%20work.%20Knowledge%20is%20always%20shared%20and%20innovation%20encouraged%20through%20conversation.%0D%0A%0D%0AI%20produce%20both%20detailed%20technical%20documentation%2Freal-time%20problem%20analysis%20for%20support%20and%20operational%20teams%2C%20as%20well%20as%20simple%20user-focused%20non-technical%20guides%2Fvideos%20that%20help%20colleagues%20confidently%20adopt%20new%20systems%20and%20processes%20with%20reduced%20friction%20where%20necessary.%0D%0A%0D%0AThis%20is%20why%20the%20Automation%20Engineer%20position%20at%20MuchBetter%20appeals%20to%20me%3B%20it%E2%80%99s%20a%20fitting%20opportunity%20to%20do%20what%20I%20naturally%20do%20best.%0D%0A%0D%0AThank%20you%20for%20your%20time.%0D%0A%0D%0AOsh"><span>REPLY</span></a> by email, or use the <span class="marker faq-answer-highlight">icons below</span> to set up an instant chat/call with me via your preferred app.</p>
 </details>
 </div>
 </article>
@@ -3103,7 +3781,7 @@
 <path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"></path>
 </svg>
 </button>
-<a class="reply-button" href="mailto:osh@deepline.support?subject=RE%3A%20Automation%20Engineer%20%40%20MuchBetter&amp;body=%0A%0A%0A-----%20Original%20Message%20-----%0ASubject%3A%20Automation%20Engineer%20%40%20MuchBetter%0A%0AHi%20MuchBetter%20team%0A%0AMy%20path%20into%20IT%20has%20been%20entirely%20self-built.%20With%20no%20prior%20IT%20training%20or%20technical%20background%2C%20I%20taught%20myself%20from%20the%20ground%20up%2C%20adapting%20quickly%2C%20tackling%20complex%20operational%20challenges%20and%20developing%20practical%20solutions%20that%20improve%20how%20teams%20work.%20Coming%20from%20a%20creative%20background%20has%20shaped%20how%20I%20approach%20technical%20work%2C%20bringing%20a%20fresh%20perspective%20to%20problem-solving%20and%20a%20natural%20drive%20to%20find%20better%20ways%20of%20doing%20things.%20I%20seek%20first%20to%20deeply%20understand%20the%20problem%2C%20the%20people%20affected%2C%20and%20the%20process%20behind%20it%20before%20deciding%20what%20to%20build.%0A%0AFor%20six%20years%2C%20I%20supported%20business-critical%20systems%20in%20a%2024%2F7%20fintech%20IT%20Command%20Centre%2C%20working%2012-hour%2C%20four-on%2Ffour-off%20day%2Fnight%20shifts.%20The%20role%20involved%20technical%20troubleshooting%2C%20monitoring%20server%20and%20network%20alerts%2C%20prioritising%20incidents%20to%20SLAs%2C%20coordinating%20escalations%20and%20supporting%20live%20operations.%0A%0AMuch%20of%20my%20work%20brought%20me%20into%20close%20contact%20with%20specialist%20teams%20across%20Application%20Support%2C%20Infrastructure%2C%20Networks%2C%20Data%20Warehouse%2C%20Middleware%20and%20Development.%20Beyond%20coordinating%20their%20involvement%20in%20incidents%2C%20I%20took%20on%20responsibilities%20previously%20handled%20by%20these%20departments%2C%20learning%20their%20processes%2C%20taking%20ownership%20of%20recurring%20tasks%20and%20finding%20ways%20to%20make%20them%20more%20efficient.%0A%0AThe%20following%20are%20two%20examples%20of%20end-to-end%20%27human-in-the-loop%27%20workflow%20solutions%20I%20architected%2C%20both%20recognised%20internally%20and%20nominated%20for%20awards%20%3A%0A%0ADynamic%20SQL%20Commands%0A%0AProblem%20%3A%20Loan%20and%20arrears%20adjustments%20were%20being%20calculated%20manually%20and%20applied%20through%20IBM%20iSeries.%20The%20process%20was%20slow%20and%20errors%20were%20common%2C%20with%20significant%20stakeholder%20impact.%0A%0ASolution%20%3A%20A%20request%20flow%20that%20lets%20the%20Transactions%20team%20submit%20an%20adjustment%20via%20a%20form%2C%20then%20automatically%20calculates%20and%20generates%20the%20appropriate%20SQL%20commands%20for%20secure%20execution%20by%20IT%20through%20IBM%20SQL.%0A%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20pro-code%20SQL%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%20%E2%86%92%20IBM%20i%20ACS%20SQL%0A%0AOutcome%20%3A%20Manual%20calculations%20and%20checks%20were%20removed.%20Work%20that%20took%202%E2%80%933%20days%20across%20several%20departments%20now%20takes%202%E2%80%933%20minutes%2C%20with%20accountability%20correctly%20redistributed%2C%20live-environment%20security%20protocols%20maintained%2C%20and%20error%20risk%20significantly%20reduced.%0A%0AEmployee%20Lifecycle%20Management%20%28ELM%29%0A%0AProblem%20%3A%20A%20slow%2C%20manual%20onboarding%20process%20was%20causing%20delays%20and%20errors%20across%20the%20organisation.%0A%0ASolution%20%3A%20A%20workflow%20that%20captures%20HR%20input%2C%20generates%20a%20unique%20reference%2C%20routes%20the%20next%20stage%20to%20Recruitment%2C%20combines%20the%20data%2C%20and%20sends%20tailored%20notifications%20to%20IT%2C%20Desktop%20Services%20and%20Facilities.%0A%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20SharePoint%2FExcel%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%0A%0AOutcome%20%3A%20A%20clearer%2C%20faster%2C%20more%20secure%20and%20more%20reliable%20process%2C%20with%20each%20team%20receiving%20only%20the%20information%20it%20needs.%0A%0AThese%20are%20just%20two%20examples%20of%20improvements%20I%20delivered%20alongside%20my%20core%20support%20duties.%20Other%20work%20includes%20numerous%20batch-scripted%20utilities%2C%20low-code%2Fpro-code%20automations%20and%20web-based%20tools.%0A%0ANo%20one%20asked%20me%20to%20build%20these%20systems.%20I%20acted%20because%20improving%20efficiency%20has%20become%20a%20natural%20extension%20of%20my%20approach%20to%20any%20job.%20My%20approach%20is%20simple%3A%20set%20the%20standard%2C%20take%20ownership%2C%20build%20trust%2C%20make%20clear%20decisions%2C%20and%20follow%20through.%20Problems%20are%20met%20with%20solutions%2C%20never%20blame.%0A%0AI%20work%20to%20cultivate%20an%20environment%20where%20people%20are%20inspired%20to%20contribute%20to%20innovation%20and%20support%20each%20other%20to%20grow.%20I%20pay%20close%20attention%20to%20people%E2%80%99s%20communication%20styles%2C%20strengths%2C%20motivations%2C%20where%20responsibilities%20overlap%2C%20and%20concerns.%20I%20adapt%20how%20I%20communicate%20so%20each%20person%20is%20understood%20and%20ultimately%20understands%20the%20solutions%20I%20implement.%20This%20step%20is%20essential%20in%20building%20trust%2C%20encouraging%20quick%2C%20seamless%20adoption%2C%20and%20ensuring%20people%20feel%20included%20in%20changes%20that%20affect%20their%20day-to-day%20work.%20Knowledge%20is%20always%20shared%20and%20innovation%20encouraged%20through%20conversation.%0A%0AI%20produce%20both%20detailed%20technical%20documentation%2Freal-time%20problem%20analysis%20for%20support%20and%20operational%20teams%2C%20as%20well%20as%20simple%20user-focused%20non-technical%20guides%2Fvideos%20that%20help%20colleagues%20confidently%20adopt%20new%20systems%20and%20processes%20with%20reduced%20friction%20where%20necessary.%0A%0AThis%20is%20why%20the%20Automation%20Engineer%20position%20at%20MuchBetter%20appeals%20to%20me%3B%20it%E2%80%99s%20a%20fitting%20opportunity%20to%20do%20what%20I%20naturally%20do%20best.%0A%0AI%E2%80%99d%20appreciate%20it%20if%20you%20could%20include%20the%20word%20%E2%80%9COdyssey%E2%80%9D%20in%20your%20reply%20to%20let%20me%20know%20a%20human%20has%20personally%20reviewed%20and%20considered%20this%20application.%0A%0AThank%20you%20for%20your%20time.%0A%0AOsh"><span>Reply</span></a>
+<a class="reply-button" href="mailto:osh@deepline.support?subject=RE%3A%20Automation%20Engineer%20%40%20MuchBetter&amp;body=%0D%0A%0D%0A%0D%0A-----%20Original%20Message%20-----%0D%0ASubject%3A%20Automation%20Engineer%20%40%20MuchBetter%0D%0A%0D%0AHi%20MuchBetter%20team%0D%0A%0D%0AMy%20path%20into%20IT%20has%20been%20entirely%20self-built.%20With%20no%20prior%20IT%20training%20or%20technical%20background%2C%20I%20taught%20myself%20from%20the%20ground%20up%2C%20adapting%20quickly%2C%20tackling%20complex%20operational%20challenges%20and%20developing%20practical%20solutions%20that%20improve%20how%20teams%20work.%20Coming%20from%20a%20creative%20background%20has%20shaped%20how%20I%20approach%20technical%20work%2C%20bringing%20a%20fresh%20perspective%20to%20problem-solving%20and%20a%20natural%20drive%20to%20find%20better%20ways%20of%20doing%20things.%20I%20seek%20first%20to%20deeply%20understand%20the%20problem%2C%20the%20people%20affected%2C%20and%20the%20process%20behind%20it%20before%20deciding%20what%20to%20build.%0D%0A%0D%0AFor%20six%20years%2C%20I%20supported%20business-critical%20systems%20in%20a%2024%2F7%20fintech%20IT%20Command%20Centre%2C%20working%2012-hour%2C%20four-on%2Ffour-off%20day%2Fnight%20shifts.%20The%20role%20involved%20technical%20troubleshooting%2C%20monitoring%20server%20and%20network%20alerts%2C%20prioritising%20incidents%20to%20SLAs%2C%20coordinating%20escalations%20and%20supporting%20live%20operations.%0D%0A%0D%0AMuch%20of%20my%20work%20brought%20me%20into%20close%20contact%20with%20specialist%20teams%20across%20Application%20Support%2C%20Infrastructure%2C%20Networks%2C%20Security%2C%20Data%20Warehouse%2C%20Middleware%2C%20Change%20Management%20and%20Development.%20Beyond%20coordinating%20their%20involvement%20in%20incidents%2C%20I%20took%20on%20responsibilities%20previously%20handled%20by%20these%20departments%2C%20learning%20their%20processes%2C%20taking%20ownership%20of%20recurring%20tasks%20and%20finding%20ways%20to%20make%20them%20more%20efficient.%0D%0A%0D%0AThe%20following%20are%20two%20examples%20of%20enterprise%20end-to-end%20%27human-in-the-loop%27%20workflow%20solutions%20I%20architected%2C%20both%20recognised%20internally%20and%20nominated%20for%20awards%20%3A%0D%0A%0D%0ADynamic%20SQL%20Commands%0D%0A%0D%0AProblem%20%3A%20Loan%20and%20arrears%20adjustments%20were%20being%20calculated%20manually%20and%20applied%20through%20IBM%20iSeries.%20The%20process%20was%20slow%20and%20errors%20were%20common%2C%20with%20significant%20stakeholder%20impact.%0D%0A%0D%0ASolution%20%3A%20A%20request%20flow%20that%20lets%20the%20Transactions%20team%20submit%20an%20adjustment%20via%20a%20form%2C%20then%20automatically%20calculates%20and%20generates%20the%20appropriate%20SQL%20commands%20for%20secure%20execution%20by%20IT%20through%20IBM%20SQL.%0D%0A%0D%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20pro-code%20SQL%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%20%E2%86%92%20IBM%20i%20ACS%20SQL%0D%0A%0D%0AOutcome%20%3A%20Manual%20calculations%20and%20checks%20were%20removed.%20Work%20that%20took%202%E2%80%933%20days%20across%20several%20departments%20now%20takes%202%E2%80%933%20minutes%2C%20with%20accountability%20correctly%20redistributed%2C%20live-environment%20security%20protocols%20maintained%2C%20and%20error%20risk%20significantly%20reduced.%0D%0A%0D%0AEmployee%20Lifecycle%20Management%20%28ELM%29%0D%0A%0D%0AProblem%20%3A%20A%20slow%2C%20manual%20onboarding%20process%20was%20causing%20delays%20and%20errors%20across%20the%20organisation.%0D%0A%0D%0ASolution%20%3A%20A%20workflow%20that%20captures%20HR%20input%2C%20generates%20a%20unique%20reference%2C%20routes%20the%20next%20stage%20to%20Recruitment%2C%20combines%20the%20data%2C%20and%20sends%20tailored%20notifications%20to%20IT%2C%20Desktop%20Services%20and%20Facilities.%0D%0A%0D%0AMicrosoft%20Forms%20%E2%86%92%20Power%20Automate%20%E2%86%92%20SharePoint%2FExcel%20%E2%86%92%20Outlook%2FEmail%20%E2%86%92%20ManageEngine%20ServiceDesk%20Plus%0D%0A%0D%0AOutcome%20%3A%20A%20clearer%2C%20faster%2C%20more%20secure%20and%20more%20reliable%20process%2C%20with%20each%20team%20receiving%20only%20the%20information%20it%20needs.%0D%0A%0D%0AFor%20more%20in-depth%20technical%20diagrams%2C%20please%20visit%20%3A%20https%3A%2F%2Fdeepline.support%2Fosh%2Fcv%2Fmuchbetter%0D%0A%0D%0AThese%20are%20just%20two%20examples%20of%20improvements%20I%20delivered%20alongside%20my%20core%20support%20duties.%20Other%20work%20includes%20numerous%20batch-scripted%20utilities%2C%20low-code%2Fpro-code%20automations%20and%20web-based%20tools.%0D%0A%0D%0ANo%20one%20asked%20me%20to%20build%20these%20systems.%20I%20acted%20because%20improving%20efficiency%20has%20become%20a%20natural%20extension%20of%20my%20approach%20to%20any%20job.%20My%20approach%20is%20simple%3A%20set%20the%20standard%2C%20take%20ownership%2C%20build%20trust%2C%20make%20clear%20decisions%2C%20and%20follow%20through.%20Problems%20are%20met%20with%20solutions%2C%20never%20blame.%0D%0A%0D%0AI%20work%20to%20cultivate%20an%20environment%20where%20people%20are%20inspired%20to%20contribute%20to%20innovation%20and%20support%20each%20other%20to%20grow.%20I%20pay%20close%20attention%20to%20people%E2%80%99s%20communication%20styles%2C%20strengths%2C%20motivations%2C%20where%20responsibilities%20overlap%2C%20and%20concerns.%20I%20adapt%20how%20I%20communicate%20so%20each%20person%20is%20understood%20and%20ultimately%20understands%20the%20solutions%20I%20implement.%20This%20step%20is%20essential%20in%20building%20trust%2C%20encouraging%20quick%2C%20seamless%20adoption%2C%20and%20ensuring%20people%20feel%20included%20in%20changes%20that%20affect%20their%20day-to-day%20work.%20Knowledge%20is%20always%20shared%20and%20innovation%20encouraged%20through%20conversation.%0D%0A%0D%0AI%20produce%20both%20detailed%20technical%20documentation%2Freal-time%20problem%20analysis%20for%20support%20and%20operational%20teams%2C%20as%20well%20as%20simple%20user-focused%20non-technical%20guides%2Fvideos%20that%20help%20colleagues%20confidently%20adopt%20new%20systems%20and%20processes%20with%20reduced%20friction%20where%20necessary.%0D%0A%0D%0AThis%20is%20why%20the%20Automation%20Engineer%20position%20at%20MuchBetter%20appeals%20to%20me%3B%20it%E2%80%99s%20a%20fitting%20opportunity%20to%20do%20what%20I%20naturally%20do%20best.%0D%0A%0D%0AThank%20you%20for%20your%20time.%0D%0A%0D%0AOsh"><span>Reply</span></a>
 </div>
 </header>
 <script>
@@ -3501,7 +4179,8 @@
   }, { passive : true });
 
   document.addEventListener('touchmove', (event) => {
-    if (overscrollTouchY === null || event.touches.length !== 1) return;
+    if (event.defaultPrevented || overscrollTouchY === null || event.touches.length !== 1) return;
+    if (event.target.closest && event.target.closest('.workflow-breakdown')) return;
 
     const currentY = event.touches[0].clientY;
     const deltaY = currentY - overscrollTouchY;
@@ -3621,6 +4300,104 @@
     passive: true
   });
 
+
+  // Native horizontal scroll snapping handles touch even without JavaScript.
+  document.querySelectorAll('.workflow-panel').forEach(panel => {
+    const info = panel.querySelector('.workflow-breakdown');
+    const slides = Array.from(info.querySelectorAll('.workflow-step'));
+    const nodes = Array.from(panel.querySelectorAll('.workflow-diagram a[data-step]'));
+    panel.classList.add('workflow-js');
+    const currentIndex = () => Math.max(0, Math.min(slides.length - 1, Math.round(info.scrollLeft / Math.max(1, info.clientWidth))));
+    const update = () => {
+      const step = String(currentIndex() + 1);
+      nodes.forEach(node => {
+        const selected = node.dataset.step === step;
+        node.classList.toggle('is-current', selected);
+        if (selected) node.setAttribute('aria-current', 'step');
+        else node.removeAttribute('aria-current');
+      });
+    };
+    // Drive the real scroll position frame-by-frame rather than depending on
+    // smooth-scroll support for programmatic jumps in mobile WebKit.
+    let deckFrame = 0;
+    const stopDeckMotion = () => {
+      if (deckFrame) cancelAnimationFrame(deckFrame);
+      deckFrame = 0;
+      info.classList.remove('workflow-deck-moving');
+    };
+    const go = index => {
+      index = Math.max(0, Math.min(slides.length - 1, index));
+      if (deckFrame) cancelAnimationFrame(deckFrame);
+      deckFrame = 0;
+      info.classList.add('workflow-deck-moving');
+      const from = info.scrollLeft;
+      const to = Math.max(0, Math.min(info.scrollWidth - info.clientWidth, from + slides[index].getBoundingClientRect().left - info.getBoundingClientRect().left));
+      const distance = to - from;
+      if (Math.abs(distance) < 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        info.scrollLeft = to;
+        stopDeckMotion();
+        update();
+        return;
+      }
+      const duration = Math.min(650, 360 + 65 * Math.abs(distance) / Math.max(1, info.clientWidth));
+      let started;
+      const animate = now => {
+        if (started === undefined) started = now;
+        const t = Math.min(1, (now - started) / duration);
+        const eased = t * t * (3 - 2 * t);
+        info.scrollLeft = from + distance * eased;
+        update();
+        if (t < 1) deckFrame = requestAnimationFrame(animate);
+        else {
+          info.scrollLeft = to;
+          stopDeckMotion();
+          update();
+        }
+      };
+      deckFrame = requestAnimationFrame(animate);
+    };
+    // A real swipe immediately takes control back from a manual selection.
+    info.addEventListener('touchstart', stopDeckMotion, {passive: true});
+    info.addEventListener('wheel', stopDeckMotion, {passive: true});
+    info.addEventListener('pointerdown', stopDeckMotion, {passive: true});
+    nodes.forEach(node => node.addEventListener('click', event => {
+      event.preventDefault();
+      const index = Number(node.dataset.step) - 1;
+      go(index);
+      // Only reveal the portion still below the usable viewport; do not
+      // bring the whole information panel to the top of the screen.
+      if (window.matchMedia('(max-width: 620px)').matches) {
+        const page = document.getElementById('page-scroll');
+        const bar = document.querySelector('.mobile-bottom-bar');
+        const viewportBottom = bar && bar.getBoundingClientRect().height
+          ? Math.min(window.innerHeight, bar.getBoundingClientRect().top)
+          : window.innerHeight;
+        const detail = slides[index].querySelector('.workflow-step-detail');
+        const delta = Math.ceil(detail.getBoundingClientRect().bottom - viewportBottom + 16);
+        if (delta > 0) {
+          const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+          if (page && getComputedStyle(page).overflowY === 'auto') page.scrollBy({top: delta, behavior});
+          else window.scrollBy({top: delta, behavior});
+        }
+      }
+    }));
+    info.addEventListener('scroll', update, {passive: true});
+    let drag = null;
+    info.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch' || event.button !== 0 || !event.isPrimary) return;
+      drag = {id: event.pointerId, x: event.clientX, y: event.clientY, step: currentIndex()};
+      info.setPointerCapture(event.pointerId);
+    });
+    info.addEventListener('pointerup', event => {
+      if (!drag || drag.id !== event.pointerId) return;
+      const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+      if (Math.abs(dx) >= 28 && Math.abs(dx) > Math.abs(dy)) go(drag.step + (dx < 0 ? 1 : -1));
+      drag = null;
+    });
+    info.addEventListener('pointercancel', () => { drag = null; });
+    info.addEventListener('lostpointercapture', () => { drag = null; });
+    update();
+  });
 
 })();
 </script>
